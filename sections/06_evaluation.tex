@@ -1,7 +1,7 @@
 \chapter{Đánh giá sản phẩm và Hướng phát triển}
 \section{Phân phối sản phẩm}
 Ứng dụng được phân phối trực tiếp bằng APK qua GitHub Releases; backend metadata triển khai độc lập trên Render. Landing page nằm tại \url{https://savecue-team.github.io/SaveCue-LandingPage/}. Bản nộp được nhóm chọn là v1.0.2. Việc có liên kết trong tài liệu chưa thay thế việc kiểm khả năng tải, cài và dùng độc lập trước hạn nộp.
-\placeholder{Bổ sung poster PDF khổ A0, kênh phản hồi và ảnh landing page đã cập nhật đúng v1.0.2; xác nhận hướng dẫn cài APK, ảnh app thật và liên kết tải công khai.}
+Poster A0 và prototype Figma đã được liên kết trong chương Hồ sơ nộp. Còn cần bổ sung kênh phản hồi công khai, xác nhận Behance, ảnh landing page cập nhật đúng v1.0.2, hướng dẫn cài APK và ảnh app thật.
 
 \section{User testing và phản hồi}
 \subsection{Thiết kế và mẫu tham gia}
@@ -42,7 +42,7 @@ Mã / số người & Vấn đề & Xử lý và trạng thái\\\midrule
 UT-01, 3/7 & Nút Thêm che thao tác ở thẻ cuối & A1/I-06 tăng khoảng trống; PASS trên Samsung Android 13.\\
 UT-02, 2/7 & Bố cục rối, tìm kiếm/bộ lọc chiếm nhiều chỗ & B1/B3 thu gọn bộ lọc; kiểm chức năng PASS, chưa có SUS sau sửa.\\
 UT-03, 2/7 & Muốn có dark mode & Ghi backlog, ưu tiên sau ổn định MVP.\\
-UT-04, 1/7 & Trạng thái/thao tác thông báo không nhất quán & A2--A5/I-07; A3/A4 PASS, A2/A5 chờ kiểm riêng.\\
+UT-04, 1/7 & Trạng thái/thao tác thông báo không nhất quán & A2--A5/I-07; A3/A4 PASS ở bản trước; A2/A5 PASS trong retest v1.0.2 theo xác nhận người kiểm thử.\\
 UT-05, 1/7 & Chỉ nhận nhắc khi mở app & Chưa xác nhận nguyên nhân; cần ghi thiết bị, quyền và cấu hình pin, chưa quy lỗi chắc chắn cho hãng máy.\\
 UT-06, 1/7 & Tag emoji/ký tự đặc biệt không hiện & Cần tái hiện, theo dõi bằng issue.\\\bottomrule
 \end{tabularx}\end{table}
@@ -88,14 +88,17 @@ Event & Lượt & Người dùng\\\midrule
 
 \textbf{M6 -- Hiệu năng API.} Chưa có p50/p95 từ log backend cùng kỳ; các lần gọi curl và health check là phép đo riêng lẻ, không thay thế phân vị của tải thực tế. UptimeRobot báo Up 100\%, 0 sự cố trong phạm vi ghi nhận từ 23/12; nguồn hiện là log, chưa có ảnh dashboard bổ sung. Không suy ra backend luôn sẵn sàng trong mọi khoảng thời gian.
 
-\textbf{M7 -- Crashlytics.} Dashboard hiển thị 100\% crash-free users/sessions trong khoảng 19--25/12, nhưng chưa có mẫu số rõ và chưa xác minh đầu cuối bằng non-fatal/fatal có kiểm soát. Kết luận phù hợp là chưa quan sát crash trong dữ liệu đang hiển thị; không kết luận ứng dụng không thể crash.
+\textbf{M7 -- Crashlytics.} Đã xác minh Firebase nhận \textbf{4 non-fatal từ 2 người dùng} trong khoảng 19--25/12: \texttt{metadata:operation\_failed} có 3 lượt từ 1 người; \texttt{reminder:operation\_failed} có 1 lượt từ 1 người. Cả hai nhóm hiển thị Versions 1.0.0--1.0.0; theo xác nhận người kiểm thử, dữ liệu thuộc các bản v1.0.0/v1.0.1 dùng chung versionName/versionCode, chưa thể tách release cụ thể theo từng event. Đây là minh chứng đã nhận non-fatal, chưa xác minh v1.0.2 hoặc fatal có kiểm soát. Dashboard vẫn có 100\% crash-free users/sessions; non-fatal không đồng nghĩa ứng dụng bị crash. Chưa suy ra nguyên nhân gốc hoặc lỗi tự nhiên/lỗi tạo để test từ tên đã giản lược. Ba non-fatal metadata không đồng nhất với bốn event metadata\_failed của Analytics.
 
-\evfigure{firebase-crashlytics.png}{Dashboard Crashlytics: tín hiệu quan sát trong khoảng đo; kiểm thử lỗi chủ động còn chờ.}{.9}
+\evfigure{firebase-crashlytics-nonfatal.png}{Minh chứng bổ sung: 4 non-fatal từ 2 người dùng; danh sách Issues ghi 3 metadata:operation\_failed và 1 reminder:operation\_failed. Cột version hiển thị 1.0.0; dữ liệu bản cũ, chưa xác minh v1.0.2.}{.98}
 
 \textbf{M8 -- Quay lại.} Báo cáo 18--24/12 ghi 18 người dùng mới và 6 người quay lại. Hai nhóm có thể trùng nhau; không lấy 6/18 làm retention rate. Chưa có cohort chứng minh quay lại sau ít nhất một ngày hoặc retention tuần 2.
 
 \subsection{Hạn chế đo lường và bước tiếp theo}
-Tại thời điểm ảnh minh chứng, Custom Definitions trống; chưa xác nhận cấu hình và dữ liệu mới sau đăng ký. Không giữ khẳng định ``đã cấu hình 11 dimensions, 3 metrics'' của bản Word khi chưa có bằng chứng. Cần bổ sung định nghĩa tham số, log backend, gom phiên tìm kiếm và chuẩn hóa cách ghi mở kết quả. Việc thêm Custom Definitions không hồi tố dữ liệu cũ.
+Trước cải tiến, Custom Definitions trống. Ảnh bổ sung ngày 25/12 xác nhận \textbf{8 custom dimensions}, phạm vi Event: \texttt{code}, \texttt{reason}, \texttt{source}, \texttt{entry}, \texttt{opened\_in}, \texttt{granted}, \texttt{to}, \texttt{from}; và \textbf{3 custom metrics}: \texttt{result\_count}, \texttt{tag\_count} (Standard), \texttt{time\_to\_open\_ms} (Milliseconds). Cải tiến cấu hình I-09 đã được xác minh; chưa có báo cáo tổng hợp từ event mới sau đăng ký. Ba dimensions mở rộng has\_query, has\_filter, has\_alias chưa có trong ảnh, nên không ghi đã tạo đủ 11. Đăng ký không hồi tố dữ liệu cũ; các hạn chế M1--M4 giữ nguyên. Vẫn cần log backend, gom phiên tìm và chuẩn hóa event mở kết quả.
+
+\evfigure{I09-01-custom-dimensions-after.png}{I-09: 8 custom dimensions ở phạm vi Event, cập nhật ngày 25/12/2026.}{.98}
+\evfigure{I09-02-custom-metrics-after.png}{I-09: 3 custom metrics; thời gian tìm lại có đơn vị Milliseconds. Chưa xác minh báo cáo dữ liệu mới sau đăng ký.}{.98}
 
 \section{Cải tiến từ bằng chứng và kết quả kiểm lại}
 \begin{table}[htbp]\centering\small
@@ -105,7 +108,7 @@ Mã & Bằng chứng & Thay đổi & Kết quả\\\midrule
 I-06/A1 & 3/7 phản hồi nút nổi che thẻ & Tăng khoảng trống cuối danh sách & PASS trên Samsung Android 13; chưa có user test sau sửa để chứng minh SUS tăng.\\
 I-04 & Nhắc trễ khoảng 1 phút & Bổ sung cấu hình exact alarm (PR \#11) & Xiaomi PASS 3/3 theo phút; Samsung nhận đúng 15:24.\\
 I-10/A7 & UI chặn URL sai nhưng thiếu event & Tracking ở nhánh validation (PR \#14) & Quan sát reason invalid\_url và hồi quy lưu hợp lệ; tham số entry/chống trùng chờ minh chứng riêng.\\
-I-05/N1 & Đổi alias sau đặt nhắc vẫn tên cũ & Đã sửa trong v1.0.2, PR fix/backlog-n1-n5 & Chưa có kết quả retest trên v1.0.2.\\\bottomrule
+I-05/N1 & Đổi alias sau đặt nhắc vẫn tên cũ & Đã sửa trong v1.0.2, PR fix/backlog-n1-n5 & Retest Samsung Android 13 PASS theo xác nhận người kiểm thử; chưa có ảnh thông báo riêng.\\\bottomrule
 \end{tabularx}\end{table}
 
 Nhóm đã có các chuỗi bằng chứng từ phát hiện tới bản sửa và kiểm lại, đặc biệt I-06 và I-10. Những trường hợp mới có code sửa được phân biệt với trường hợp đã kiểm chứng. Thay đổi chức năng không tự chứng minh mức hài lòng hoặc hiệu quả dài hạn đã tăng.
@@ -117,6 +120,6 @@ Nhóm đã có các chuỗi bằng chứng từ phát hiện tới bản sửa v
 
 \textbf{Đáng tin cậy:} Test tự động và retest thiết bị tạo bằng chứng về logic và luồng chính. Vẫn còn giới hạn telemetry, phụ thuộc nguồn metadata và hành vi quyền/pin trên Android.
 
-Ưu tiên trước khi nộp là định danh và kiểm v1.0.2, retest N1, kiểm tình huống từ chối quyền khi tạo bookmark và chốt phạm vi F08. Sau đó ưu tiên lỗi dữ liệu/thông báo, tính chính xác của monitoring và khả năng dùng; dark mode, thao tác hàng loạt, xuất/nhập dữ liệu và đồng bộ được cân nhắc ở các bản sau. Các vấn đề chưa xử lý phải có issue thật với bước tiếp theo; ô giữ chỗ trong tài liệu chưa thay thế issue tracker.
+Đã bổ sung định danh v1.0.2 và retest N1; trước khi nộp còn cần kiểm tình huống từ chối quyền khi tạo bookmark, chốt phạm vi F08 và hoàn thiện các bằng chứng phụ còn thiếu. Sau đó ưu tiên lỗi dữ liệu/thông báo, tính chính xác của monitoring và khả năng dùng; dark mode, thao tác hàng loạt, xuất/nhập dữ liệu và đồng bộ được cân nhắc ở các bản sau. Các vấn đề chưa xử lý phải có issue thật với bước tiếp theo; ô giữ chỗ trong tài liệu chưa thay thế issue tracker.
 
 Nguồn chi tiết: \evidence{monitoring.md}{monitoring và giới hạn dữ liệu}, \evidence{improvements.md}{cải tiến}, \evidence{backlog-25-12.md}{backlog và trạng thái kiểm thử}.

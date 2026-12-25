@@ -55,7 +55,7 @@ API Vitest — dfb893a (25/12) & 7 & 55 & 55/55; chưa đo coverage \\ \bottomru
 2 & Trang nguồn chậm trả 422 thay vì 504 (API-13) & Thấp & Đã sửa \& xác minh & SaveCue PR \#18\\
 3 & Lỗ hổng DoS parse5 (GHSA-wp8c-jm64-5g84) từ cheerio & Cao & Đã sửa (htmlparser2) & SaveCue PR \#18\\
 4 & Thông báo nhắc đến trễ \textasciitilde{}1 phút trên máy thật & Trung bình & Đã sửa; Xiaomi PASS 3/3 theo phút & SaveCue-Android PR \#11\\
-5 & Nội dung thông báo cố định bằng tiếng Anh & Trung bình & Tiếng Việt và phân biệt bookmark đã quan sát; alias Samsung chưa đạt; N1 sửa trong v1.0.2, chờ retest & SaveCue-Android PR \#11 \\ \bottomrule
+5 & Nội dung thông báo cố định bằng tiếng Anh & Trung bình & Tiếng Việt và phân biệt bookmark đã quan sát; alias Samsung chưa đạt; N1 sửa trong v1.0.2, retest Samsung PASS theo xác nhận người kiểm thử & SaveCue-Android PR \#11 \\ \bottomrule
 \end{tabular}\end{table}
 \begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{Các lỗi phát hiện trong quá trình kiểm thử và trạng thái xử lý (tiếp)}
 \begin{tabular}{P{0.07\linewidth}P{0.2\linewidth}P{0.23\linewidth}P{0.24\linewidth}P{0.15\linewidth}}
@@ -88,7 +88,7 @@ API Vitest — dfb893a (25/12) & 7 & 55 & 55/55; chưa đo coverage \\ \bottomru
 
 \item CI trên SaveCue-Android (ci.yml): Chạy trên Node 22.x gồm repo-hygiene và job app (npm ci $\rightarrow$ lint $\rightarrow$ typecheck $\rightarrow$ jest --ci --coverage $\rightarrow$ xuất artifact coverage).
 
-\item Đóng gói \& Phát hành APK (eas.json, app.config.js): Các profile preview/production tự động tiêm biến môi trường (\path{EXPO_PUBLIC_METADATA_URL}, \path{EXPO_PUBLIC_DATA_SOURCE}=api-only), nạp google-services.json từ secret EAS và dùng keystore do EAS quản lý. APK v1.0.1 tối ưu (giới hạn 3 ABI + nén .so) đạt dung lượng 41,8 MB; dung lượng v1.0.2 chờ xác nhận, phân phối qua GitHub Releases của SaveCue-Android.
+\item Đóng gói \& Phát hành APK (eas.json, app.config.js): Các profile preview/production tự động tiêm biến môi trường (\path{EXPO_PUBLIC_METADATA_URL}, \path{EXPO_PUBLIC_DATA_SOURCE}=api-only), nạp google-services.json từ secret EAS và dùng keystore do EAS quản lý. APK v1.0.1 tối ưu (giới hạn 3 ABI + nén .so) đạt dung lượng 41,8 MB; v1.0.2 có 41.807.368 byte theo log kiểm tĩnh, phân phối qua GitHub Releases của SaveCue-Android.
 
 \end{itemize}
 

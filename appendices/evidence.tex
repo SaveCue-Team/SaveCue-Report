@@ -6,7 +6,7 @@
 \item[E03] I04-01, I04-02, I04-03: lịch nhắc, foreground, background trên Xiaomi Android 15.
 \item[E04] I04-04-lockscreen.webp: bằng chứng thông báo màn hình khóa, lưu tại repository. Không nhúng lại hình nền vào bản báo cáo.
 \item[E05] I10-01, I10-02, I10-03: validation, reason invalid\_url và hồi quy save\_success.
-\item[E06] firebase-events-overview, active-users, retention, crashlytics và custom-definitions-before: phạm vi số liệu và giới hạn đo lường.
+\item[E06] firebase-events-overview, active-users, retention, crashlytics và custom-definitions-before: phạm vi số liệu và giới hạn đo lường. I09-01-custom-dimensions-after.png và I09-02-custom-metrics-after.png xác nhận cấu hình 8 dimensions + 3 metrics ngày 25/12; chưa xác minh dữ liệu mới. Bổ sung firebase-crashlytics-nonfatal.png: danh sách 2 nhóm issue, 4 non-fatal / 2 người dùng của các bản cũ.
 \item[E07] user-testing/results.csv và summary.md: 7 người ngoài nhóm, phản hồi ẩn danh và SUS.
 \item[E08] Kết quả Samsung Android 13: xác nhận của người kiểm thử đã ghi ở test-report.md; model và ảnh riêng bổ sung nếu có.
 \end{description}
@@ -14,10 +14,10 @@
 \section{Các điểm cần nhóm hoàn thiện}
 \begin{enumerate}
 \item Xác nhận lưu ảnh/file qua Android Share, bộ chọn trong app hoặc cả hai; cập nhật F08, mô tả dữ liệu và sơ đồ liên quan.
-\item Điền định danh APK v1.0.2 và kiểm bản cuối trên Android 13; bổ sung log test theo commit nộp.
-\item Retest N1: đổi alias/tag sau khi đặt nhắc; không tự gán PASS từ kết quả v1.0.1.
-\item Xác nhận A2/A5/A8/A9 và tình huống từ chối quyền khi tạo bookmark nếu có kiểm mới.
-\item Điền poster A0, Figma, Behance, kênh phản hồi và ảnh UI thật còn thiếu ở chương 3.
+\item Định danh APK và xác nhận kiểm bản v1.0.2 trên Samsung đã được bổ sung; còn cần log tự động theo commit nộp nếu chưa có.
+\item N1 đã retest PASS trên v1.0.2 theo xác nhận người kiểm thử; chưa có ảnh thông báo hệ thống riêng.
+\item A2/A5 đã PASS trong retest v1.0.2; A8/A9 và tình huống từ chối quyền khi tạo bookmark cần kết quả riêng nếu có kiểm mới.
+\item Poster A0 và prototype Figma đã có liên kết; còn cần xác nhận quyền truy cập Behance, kênh phản hồi và ảnh UI thật ở chương 3.
 \item Hoàn thiện tên người phụ trách, công cụ và mức AI từng hoạt động; đồng bộ repository.
 \item Thay các issue giữ chỗ bằng issue thật và cập nhật GitHub Project.
 \end{enumerate}

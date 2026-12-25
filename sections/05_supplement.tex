@@ -44,9 +44,9 @@ Alias thông báo & Không hiển thị alias trong lượt test: chưa đạt.\
 A2 (giữ trạng thái đã đọc), A5 (gỡ thông báo đã hiện khi xóa), A8 và A9 chưa được xác nhận đạt riêng trên Samsung trong phiên này. Không đánh dấu toàn bộ I-07 PASS chỉ từ kết quả A3/A4.
 
 \subsection{I-05 và bản sửa N1 trong v1.0.2}
-Lỗi đổi alias/tag sau khi đặt nhắc nhưng thông báo vẫn dùng tên cũ \textbf{đã sửa trong v1.0.2}, thuộc N1 trong PR \texttt{fix/backlog-n1-n5}. Bản sửa cập nhật lịch thông báo khi chỉnh bookmark có lịch nhắc. Đây là trạng thái đã có bản sửa; báo cáo chưa có bằng chứng retest N1 trên APK v1.0.2.
+Lỗi đổi alias/tag sau khi đặt nhắc nhưng thông báo vẫn dùng tên cũ \textbf{đã sửa trong v1.0.2}, thuộc N1 trong PR \texttt{fix/backlog-n1-n5}. Bản sửa cập nhật lịch thông báo khi chỉnh bookmark có lịch nhắc. Bổ sung theo \evidence{test-report.md}{kết quả retest v1.0.2 trên Samsung Android 13}: N1 PASS theo xác nhận người kiểm thử; do máy hỏng nút, chưa có ảnh thông báo hệ thống riêng. Không gán ảnh Xiaomi của bản trước cho lượt retest này.
 
-\placeholder{Retest N1 trên APK nộp: đặt nhắc với alias A, đổi sang B trước giờ nhắc, chờ thông báo, so nội dung B và tag; xác minh mở đúng bookmark, không tạo nhắc trùng. Lưu thiết bị, giờ hẹn, giờ quan sát và ảnh kết quả.}
+Kết quả bổ sung trên v1.0.2: cài đè v1.0.1 giữ dữ liệu; N1--N5, A2, A5, A1 và B2 PASS theo bảng kiểm của người test. N1, N3--N5, A2 và A5 chưa có ảnh riêng; A1 và B2 có ảnh trong bộ bằng chứng Samsung.
 
 \section{Kiểm thử monitoring và lỗi lưu I-10}
 \subsection{Phương pháp}
@@ -60,7 +60,7 @@ MON-A, MON-B & Môi trường và luồng bookmark: PASS ở cấp giai đoạn.
 MON-C & Search và đổi trạng thái: quan sát event; chưa xác nhận toàn bộ tham số từng case.\\
 MON-D & Reminder: quan sát event và thông báo Android.\\
 MON-E & FAIL ban đầu ở validation; A7 đã sửa, retest xác minh tracking chính và hồi quy.\\
-MON-F & Crashlytics đã tích hợp; chưa xác minh đầu cuối bằng lỗi fatal/non-fatal có kiểm soát.\\\bottomrule
+MON-F & Đã xác minh nhận 4 non-fatal từ 2 người dùng trên các bản v1.0.0/v1.0.1; chưa kiểm fatal hoặc riêng v1.0.2.\\\bottomrule
 \end{tabularx}\end{table}
 
 \subsection{Trước sửa, thay đổi và kiểm lại}
@@ -84,7 +84,7 @@ Lưu \url{https://example.com} & Luồng hợp lệ vẫn ghi thành công & 15:
 Người kiểm thử xác nhận đã làm các bước bổ sung; tuy nhiên chưa có ảnh riêng \texttt{save\_failed.entry} theo manual/share, đối chiếu số lần nhấn với số event hoặc toàn bộ tham số. Kết luận PASS áp dụng cho tracking validation chính và hồi quy đã quan sát, chưa áp dụng cho mọi tiêu chí phụ.
 
 \section{Kiểm tra bản phát hành cuối v1.0.2}
-\placeholder{Điền release tag, source commit, build ID, SHA-256, dung lượng và URL tải trực tiếp của APK v1.0.2. Không lấy các định danh của v1.0.1 điền thay.}
-Trước khi nộp cần tải APK từ liên kết công khai, cài trên Android 13, kiểm lại cài đè giữ dữ liệu, lưu--tìm--mở--đổi trạng thái--đặt nhắc và N1. Chạy bộ test tự động trên commit tương ứng v1.0.2 và bổ sung log. Nếu chưa hoàn tất, ghi rõ trạng thái chưa kiểm; không tự nâng các kết quả v1.0.1 thành PASS v1.0.2.
+Theo \evidence{test-evidence/2026-12-25-apk-v1.0.2-static-check.txt}{log kiểm tĩnh v1.0.2}: release tag \texttt{v1.0.2}, source commit \texttt{61d4fc3}, EAS build \texttt{3b326165}, dung lượng 41.807.368 byte, versionName 1.0.2 và versionCode 1. Chứng chỉ ký trùng bản trước; SHA-256 của bản tải từ GitHub khớp file build theo log.\par SHA-256: \path{1208f2366d6e00b0dfe5c018ca4a278be94b35fe91be3b4542b08f3975dcef05}.\par APK: \url{https://github.com/SaveCue-Team/SaveCue-Android/releases/download/v1.0.2/SaveCue-v1.0.2.apk}.
+Đã có log tải công khai/kiểm tĩnh và xác nhận cài đè giữ dữ liệu trên Samsung Android 13; N1 và các hạng mục được liệt kê ở trên đã retest. Các luồng không có kết quả riêng vẫn giữ đúng phạm vi chưa xác minh. Chạy bộ test tự động trên commit tương ứng v1.0.2 và bổ sung log. Nếu chưa hoàn tất, ghi rõ trạng thái chưa kiểm; không tự nâng các kết quả v1.0.1 thành PASS v1.0.2.
 
 Nguồn: \evidence{test-report.md}{báo cáo kiểm thử}, \evidence{test-evidence/2026-12-25-android-jest.txt}{log app}, \evidence{test-evidence/2026-12-25-api-vitest.txt}{log API}, \evidence{improvements.md}{hồ sơ cải tiến}.
