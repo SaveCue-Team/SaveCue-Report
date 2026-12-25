@@ -13,37 +13,50 @@ L3 & AI tạo phần lớn công việc, đóng góp hoặc chỉnh sửa của 
 Mức được khai báo theo công việc thực tế. Việc đọc kết quả hoặc chạy test không tự động chuyển phần việc L3 thành L2. Sinh viên chịu trách nhiệm hiểu, giải thích và kiểm chứng phần việc phụ trách; phân mức không thay thế quy định liêm chính học thuật của môn học.
 
 \section{Khai báo theo hoạt động}
-Bảng sau đối chiếu bản Word với \texttt{AI\_ASSISTANCE.md}. Các mức L3 đã khai trong repository được giữ nguyên; các phần chưa có người xác nhận không tự gán mức L0/L1/L2. Tên công cụ được kế thừa từ khai báo repository (Claude Code/Claude Opus và ChatGPT), không suy ra mọi thành viên đều dùng các công cụ này.
+Nội dung sau được đồng bộ với \texttt{AI\_ASSISTANCE.md}. Mỗi mức phản ánh phần việc cụ thể; chạy test hoặc duyệt kết quả không tự làm giảm mức AI đã khai báo. Android core và Backend/DevOps hiện để trống trong file khai báo repository, nên báo cáo không gán mức hoặc người phụ trách cho hai phần này khi chưa có xác nhận.
 
 \begingroup\small\setstretch{1.08}
-\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{AI, đóng góp sinh viên và hoạt động xác minh}
-\begin{tabular}{P{.18\linewidth} P{.14\linewidth} P{.28\linewidth} P{.29\linewidth}}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}
+\caption{QA, đánh giá, phát hành và poster}
+\begin{tabularx}{\linewidth}{P{.24\linewidth} P{.10\linewidth} P{.29\linewidth} P{.27\linewidth}}
 \toprule
-Hạng mục & Công cụ / mức & AI hỗ trợ & Sinh viên và xác minh\\
+Hạng mục & Mức & AI hỗ trợ & Công việc và xác minh của nhóm\\
 \midrule
-Backend và CI & Claude Code / L3 theo repo & Sinh code backend, test và workflow; hỗ trợ sửa lỗi API. & Mai Anh Khoa phụ trách backend; Trần Quốc Nam phụ trách tích hợp/kiểm thử theo bản thảo. Cần từng người xác nhận phần độc lập; đối chiếu PR \#16, \#18 và log production.\\
-Reminder và Analytics & ChatGPT / L3 theo repo & Sinh phần lớn service, event types, helper, wrapper và test. & Nguyễn Phú Thịnh tích hợp SDK, cấu hình Firebase, kiểm DebugView và nhắc trên máy; đối chiếu src/reminder, src/analytics và kết quả I-04/I-10.\\
-Build và sửa Android & Claude Code / L3 cho các mục đã khai & Sinh cấu hình build/CI, giải quyết conflict và một số bản sửa. & Trần Quốc Nam theo phân công tích hợp; xác minh CI, APK và PR liên quan. Chi tiết sở hữu từng thay đổi cần xác nhận. \\ \bottomrule
-\end{tabular}\end{table}
-\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{AI, đóng góp sinh viên và hoạt động xác minh (tiếp)}
-\begin{tabular}{P{.18\linewidth} P{.14\linewidth} P{.28\linewidth} P{.29\linewidth}}
+Tài liệu test và Google Form & L2/L3 & Claude/ChatGPT soạn khung test, form và Apps Script. & Nhóm chọn phạm vi, chạy form, sửa theo app thật và dùng trong buổi test.\\
+Backend \texttt{/metadata}, CI và sửa lỗi & L2/L3 & Claude Code viết code, test, workflow; phát hiện và sửa timeout, rate limit, tiêu đề và \texttt{cheerio}. & Nhóm review, deploy Render, kiểm production và duyệt kết quả test.\\
+Monitoring và user testing & L2 & ChatGPT/Claude tổng hợp CSV, tính SUS, diễn giải số liệu và viết nháp. & Nhóm tổ chức test, thu form, cài monitoring và duyệt kết luận.\\
+Build, APK, CI và phát hành & L2/L3 & AI viết cấu hình EAS/CI, build, giải conflict, tối ưu dung lượng và bản sửa Android. & Nhóm tạo Release, chạy lint/test, cài và kiểm máy thật, chụp bằng chứng.\\
+Logo và poster A0 & L0/L2 & Logo do sinh viên thiết kế (L0); AI viết nháp chữ poster và hỗ trợ kiểm mã QR (L2). & Nhóm thiết kế bố cục, đồ họa, chỉnh nội dung trên Figma, chọn hình và phê duyệt.\\
+\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}
+\caption{Đóng góp AI trong Android UI}
+\begin{tabularx}{\linewidth}{P{.24\linewidth} P{.10\linewidth} P{.29\linewidth} P{.27\linewidth}}
 \toprule
-Hạng mục & Công cụ / mức & AI hỗ trợ & Sinh viên và xác minh\\
+Hạng mục & Mức & AI hỗ trợ & Công việc và xác minh của nhóm\\
 \midrule
-Android Core & Chờ xác nhận & Word mô tả AI sinh khung; phần Core trong khai báo repository còn trống. & Đặng Huyền Vũ xác nhận công cụ, mức, phần tự thiết kế/triển khai và bằng chứng test.\\
-Android UI & Chờ xác nhận & Word ghi L1; chưa có khai báo tương ứng hoàn chỉnh trong repo. & Nguyễn Vũ Mai Anh xác nhận mức và các phần tự thiết kế, hiện thực hóa Figma, sửa UI và kiểm trên máy.\\
-User testing, phân tích & Claude Code / L2 theo repo & Xuất CSV ẩn danh, tính điểm và viết nháp tổng hợp. & Người tổ chức thực hiện buổi test, thu phản hồi, kiểm số liệu và duyệt kết luận; cần gắn tên phụ trách chính thức. Không coi phân tích toàn bộ là L0.\\
-Khung form & Claude Code / L3 cho Apps Script & Viết script tạo Google Form. & Người phụ trách chạy và kiểm form, tổ chức thử nghiệm. \\ \bottomrule
-\end{tabular}\end{table}
-\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{AI, đóng góp sinh viên và hoạt động xác minh (tiếp)}
-\begin{tabular}{P{.18\linewidth} P{.14\linewidth} P{.28\linewidth} P{.29\linewidth}}
+Thiết kế Figma, theme và component & L1/L2 & ChatGPT phân tích Figma, đề xuất theme và triển khai component chung. & Nhóm cung cấp thiết kế, xác định thông số, kiểm thử hành vi và điều chỉnh theo Figma.\\
+Bookmark, danh sách, tìm kiếm và trạng thái & L2/L3 & AI triển khai Card, Home, filter, dialog, chuyển trạng thái và màn hình chi tiết/chỉnh sửa. & Nhóm quyết định bố cục, quy tắc tương tác, luồng dữ liệu và kiểm thử trên Android.\\
+Nhắc, thông báo, cài đặt và quản lý tag & L2/L3 & AI triển khai giao diện và trạng thái loading/empty/error, tag, reminder và notification. & Nhóm xác định luồng, kiểm tra điều hướng, đặt/sửa/hủy reminder và duyệt kết quả.\\
+Lưu Bookmark, metadata và mock data & L2/L3 & AI chuẩn hóa URL, tích hợp API, xử lý title/thumbnail, data layer và mock fallback. & Nhóm kiểm thử liên kết thực tế, quyết định giới hạn frontend, báo lỗi và duyệt kết quả.\\
+\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}
+\caption{Nhắc nhở, monitoring và kiểm soát AI}
+\begin{tabularx}{\linewidth}{P{.24\linewidth} P{.10\linewidth} P{.29\linewidth} P{.27\linewidth}}
 \toprule
-Hạng mục & Công cụ / mức & AI hỗ trợ & Sinh viên và xác minh\\
+Hạng mục & Mức & AI hỗ trợ & Công việc và xác minh của nhóm\\
 \midrule
-Báo cáo LaTeX lần này & ChatGPT (Codex) / L3 cho bản dựng và phần văn bản AI soạn & Chuyển bản Word sang LaTeX, điều chỉnh template, tổng hợp monitoring/reminder và rà tính nhất quán. & Nhóm cung cấp bản Word, bằng chứng, xác nhận danh sách, số liệu và phạm vi; cần review, sửa và phê duyệt nội dung cuối. Không khai L1 cho phần AI trực tiếp soạn phần lớn.\\
-Logo, poster và nghiên cứu & Logo L0; poster L2 theo repo & Repo ghi thiết kế logo L0. Claude/Copilot hỗ trợ viết nháp nội dung chữ poster; người phụ trách tự thiết kế bố cục, đồ họa và kiểm ba mã QR. & Xác nhận tên người thực hiện poster và công cụ thiết kế; giữ mức logo L0 và mức poster L2 theo khai báo hiện tại. \\ \bottomrule
-\end{tabular}\end{table}\endgroup
+Firebase Analytics và Crashlytics & L3 & AI sinh service, event types, helper, wrapper và phần tích hợp. & Nhóm cấu hình Firebase, chạy app, xem DebugView/Crashlytics và xác minh event trên máy.\\
+Local Reminder & L3 & AI sinh quyền, lập lịch/hủy, notification response và test. & Nhóm tích hợp store/UI, xử lý permission và test foreground/background trên máy thật.\\
+Unit/integration test & L3 & AI sinh mock, test case và code kiểm thử. & Nhóm chạy Jest, lint, typecheck, cung cấp log và sửa theo kết quả.\\
+Môi trường và phát hành & L1 & AI hướng dẫn dependency, SDK, Gradle, EAS và Git. & Nhóm cấu hình máy, cài thư viện, build và commit.\\
+Monitoring M1--M8 & L2 & AI soạn quy trình, tính số liệu, diễn giải và viết nháp. & Nhóm thao tác app, thu bằng chứng và rà soát kết luận.\\
+Bản báo cáo LaTeX & L2/L3 & AI tổng hợp repository, chuyển tài liệu sang LaTeX và rà tính nhất quán. & Nhóm cung cấp bằng chứng, xem xét, sửa và phê duyệt nội dung cuối.\\
+\bottomrule
+\end{tabularx}\end{table}\endgroup
 
 \section{Khai báo trong source và quyền sở hữu công việc}
 Tham chiếu \url{https://github.com/SaveCue-Team/SaveCue/blob/main/AI_ASSISTANCE.md}; repo Android cũng cần có khai báo riêng tương ứng. Với code do AI sinh đáng kể, bổ sung chú thích hoặc tham chiếu tài liệu theo yêu cầu môn học. Trước khi nộp, mỗi thành viên kiểm tra phần của mình, nêu đóng góp độc lập và có thể giải thích quyết định kỹ thuật, bản sửa và bằng chứng xác minh.
-\placeholder{Năm thành viên xác nhận mức AI và đóng góp thực tế; cập nhật hai repository để thống nhất với bảng cuối. Đây là bản tổng hợp chờ xác nhận, không phải lời chứng thay cho từng thành viên.}
