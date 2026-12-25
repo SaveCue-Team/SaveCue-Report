@@ -1,0 +1,40 @@
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,left=30mm,right=20mm,top=25mm,bottom=25mm,headheight=17pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,float,setspace,fancyhdr,lastpage}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem,caption,titlesec}
+\usepackage{etoolbox}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\definecolor{savecueblue}{HTML}{135D99}
+\setstretch{1.3}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{4em}
+\raggedbottom
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\AtBeginEnvironment{longtable}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}
+\renewcommand{\arraystretch}{1.15}
+\setlist{nosep,leftmargin=*}
+\setlist[description]{style=nextline,leftmargin=1.5em,labelindent=0pt}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\chapter}[hang]{\Large\bfseries}{\thechapter.}{.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.6em}{}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small SaveCue --- Phát triển ứng dụng trên thiết bị di động}
+\fancyfoot[L]{\footnotesize Báo cáo bài tập lớn --- HK261}
+\fancyfoot[R]{\footnotesize Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{.3pt}\renewcommand{\footrulewidth}{.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small SaveCue --- Báo cáo Assignment 3}\fancyfoot[L]{\footnotesize Bản nộp dự kiến v1.0.2}\fancyfoot[R]{\footnotesize Trang \thepage/\pageref{LastPage}}}
+\newcommand{\placeholder}[1]{\par\noindent\begingroup\color{savecueblue}\textbf{Cần xác nhận/bổ sung:} #1\par\endgroup}
+\newcommand{\evidence}[2]{\href{https://github.com/SaveCue-Team/SaveCue/blob/main/evaluation/#1}{#2}}
+\newcommand{\evfigure}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#3\linewidth,height=.48\textheight,keepaspectratio]{figures/evidence/#1}\caption{#2}\end{figure}}

@@ -1,0 +1,96 @@
+\chapter{Tổng quan sản phẩm}
+\begin{quote}\small Phạm vi ảnh/file trong chương này được kế thừa từ bản thảo nhóm và đang chờ xác nhận trên v1.0.2; chưa coi các mô tả đó là kết quả kiểm thử.\end{quote}
+
+
+\section{Bối cảnh và bài toán giải quyết}
+
+Trong quá trình học tập và tiếp nhận thông tin hằng ngày trên điện thoại, sinh viên và người trẻ thường xuyên lưu lại bài viết, video hướng dẫn, hình ảnh và tài liệu từ nhiều nguồn khác nhau như YouTube, TikTok, Facebook và trình duyệt web. Các cách lưu phổ biến hiện nay như nút Save/Watch Later riêng lẻ của từng ứng dụng, tự gửi tin nhắn cho bản thân, chụp màn hình hoặc lưu vào ứng dụng ghi chú tuy tiện lợi lúc lưu, nhưng khiến nội dung bị phân tán, khó tìm lại và dễ bị lãng quên.
+
+
+Với bối cảnh đó, nhóm đề xuất giải pháp giải quyết tình trạng phân mảnh thông tin và lưu nhưng không xem lại bằng ứng dụng di động SaveCue. Cụ thể, SaveCue được định vị là một trung tâm lưu trữ cá nhân đa nguồn và quản lý vòng lặp xem lại, giúp người dùng gom toàn bộ liên kết, hình ảnh và tài liệu từ các nền tảng khác nhau về một không gian tập trung duy nhất và thực hiện quản lý được lịch nhắc nhớ xem lại tùy ý. Để đảm bảo giải pháp giải quyết khách quan vấn đề thực tế của người dùng, nhóm đồng thời thực hiện khảo sát với mẫu 44 sinh viên và 3 người vừa học vừa làm với kết quả được tổng hợp trong tài liệu nghiên cứu A1.
+
+
+\section{Người dùng mục tiêu và giá trị cốt lõi}
+
+Nhóm người dùng chính của SaveCue là sinh viên và người tự học sử dụng điện thoại, có tần suất tiêu thụ và lưu trữ nội dung đa nền tảng cao (bài giảng, video hướng dẫn, bài báo chuyên ngành, tài liệu tham khảo) trong lúc di chuyển hoặc lướt mạng xã hội.
+
+
+\section{Giá trị cốt lõi}
+
+\begin{itemize}
+
+\item Lưu tập trung, ít thao tác: Gom nội dung từ nhiều nguồn về một nơi qua tính năng Chia sẻ sẵn có trên các ứng dụng di động mà không cần nhập liệu rườm rà.
+
+\item Tìm lại tức thì: Hỗ trợ đặt tên gợi nhớ, gắn thẻ, tìm kiếm và lọc nhanh theo nguồn, định dạng hoặc trạng thái xem.
+
+\item Nhắc nhở chủ động: Người dùng tự thiết lập lịch nhắc xem lại cho nội dung quan trọng, tránh thông báo rác và dễ dàng theo dõi tiến độ.
+
+\item Riêng tư \& Ngoại tuyến: Dữ liệu lưu hoàn toàn trên thiết bị, không cần tài khoản và duy trì quản lý dữ liệu cục bộ khi mất mạng; lấy metadata và mở nội dung trực tuyến vẫn cần kết nối.
+
+\end{itemize}
+
+\section{Phạm vi MVP}
+
+\subsection{Các năng lực đã triển khai và giới hạn xác minh}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Các năng lực đã triển khai và phạm vi xác minh}
+\begin{tabular}{P{0.12\linewidth}P{0.3\linewidth}P{0.5\linewidth}}
+\toprule
+\textbf{Mã} & \textbf{Tính năng} & \textbf{Mô tả} \\
+\midrule
+F01 & Lưu liên kết nhanh \& nhập thủ công & Lưu trực tiếp liên kết được chia sẻ từ YouTube, TikTok, Facebook, trình duyệt (tự tách liên kết khỏi đoạn chữ kèm theo) hoặc dán/nhập đường dẫn thủ công ngay trong ứng dụng.\\
+F02 & Thư viện tập trung \& tự lấy thông tin liên kết & Hiển thị toàn bộ nội dung đã lưu trong một danh sách thống nhất trên thiết bị; tự động nhận diện nguồn, lấy tiêu đề và ảnh đại diện cho liên kết; vẫn lưu thành công khi mất mạng và tự bổ sung thông tin sau.\\
+F03 & Đặt tên gợi nhớ (Alias) \& quản lý thẻ (Tag) & Tên gợi nhớ và thẻ hoàn toàn tùy chọn khi lưu; hỗ trợ tạo, đổi tên và xóa thẻ tập trung (tự đồng bộ tên thẻ trên các mục liên quan và kiểm tra trùng lặp).\\
+F04 & Tìm kiếm \& lọc đa tiêu chí & Tìm nhanh theo tiêu đề, tên gợi nhớ, tên tệp hoặc thẻ có hỗ trợ bỏ dấu tiếng Việt; kết hợp bộ lọc theo loại nội dung (Video, Bài viết, Ảnh, Tệp / PDF), nguồn, trạng thái và thẻ. \\ \bottomrule
+\end{tabular}\end{table}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{Các năng lực đã triển khai và phạm vi xác minh (tiếp)}
+\begin{tabular}{P{0.12\linewidth}P{0.3\linewidth}P{0.5\linewidth}}
+\toprule
+\textbf{Mã} & \textbf{Tính năng} & \textbf{Mô tả} \\
+\midrule
+F05 & Theo dõi và cập nhật trạng thái xem & Quản lý 3 trạng thái Chưa xem / Đang xem / Đã xem; cho phép chuyển trạng thái nhanh trực tiếp ngay trên từng thẻ nội dung ngoài danh sách chính cũng như trong màn hình chi tiết.\\
+F06 & Mở lại nội dung gốc & Chạm để mở lại liên kết trong ứng dụng nguồn tương ứng (hoặc tự động chuyển sang trình duyệt nếu máy không cài ứng dụng gốc), mở lại ảnh/tài liệu đã lưu và báo lỗi rõ ràng nếu nội dung không còn truy cập được.\\
+F07 & Nhắc xem lại tùy chọn theo từng nội dung & Đặt, chỉnh sửa hoặc tắt lịch nhắc riêng cho từng mục; quản lý quyền thông báo khi người dùng sử dụng tính năng nhắc; đã quan sát tiếng Việt và phân biệt bookmark. Nội dung alias/tag và điều hướng còn các tiêu chí chờ kiểm; N1 đã sửa trong v1.0.2, chưa retest.\\
+F09 & Chỉnh sửa \& xóa nội dung có xác nhận & Cho phép chỉnh sửa thông tin đã lưu, cảnh báo khi rời đi lúc chưa lưu thay đổi, và xác nhận trước khi xóa (tự động hủy lịch nhắc đi kèm nếu có). \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\subsection{Phạm vi tính năng chờ xác nhận}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Tính năng chờ xác nhận phạm vi}
+\begin{tabular}{P{0.12\linewidth}P{0.3\linewidth}P{0.5\linewidth}}
+\toprule
+\textbf{Mã} & \textbf{Tính năng} & \textbf{Trạng thái v1.0.2} \\
+\midrule
+F08 & Lưu ảnh và tài liệu & Chờ nhóm xác nhận riêng hai luồng: Android Share và nút chọn trong app. Chưa xếp là đã hoàn thiện. \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\subsection{Các tính năng dự kiến cho các phiên bản sau}
+
+\begin{itemize}
+
+\item F08: Chốt phạm vi ảnh/file trên v1.0.2; chỉ đưa phần chưa triển khai vào roadmap sau khi nhóm xác nhận.
+
+\item Nhắc nhở tự động / Bản tổng hợp định kỳ: Cho phép người dùng bật lịch tổng hợp các nội dung chưa xem lâu ngày theo chu kỳ tự chọn (hiện mục cài đặt tương ứng chỉ giữ vai trò thông báo lộ trình phát triển).
+
+\item Các tính năng mở rộng khác: Tài khoản người dùng và đồng bộ đa thiết bị, tóm tắt hoặc gợi ý thẻ tự động bằng AI, nhận dạng văn bản từ ảnh (OCR), tìm kiếm toàn văn bên trong trang web, giao diện tối (Dark Mode) và phiên bản iOS.
+
+\end{itemize}
+
+\section{Các thay đổi đáng kể so với định nghĩa sản phẩm ở Assignment 1}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Tổng hợp các thay đổi về phạm vi và yêu cầu chức năng.}
+\begin{tabular}{P{0.12\linewidth}P{0.3\linewidth}P{0.5\linewidth}}
+\toprule
+\textbf{Mã} & \textbf{Thay đổi so với Assignment 1} & \textbf{Lý do điều chỉnh} \\
+\midrule
+C-01 & Bổ sung một dịch vụ web trung gian để lấy tiêu đề và ảnh đại diện cho liên kết & Khắc phục tình trạng ứng dụng di động bị chặn khi tự đọc trực tiếp thông tin từ nhiều trang web, đồng thời đáp ứng yêu cầu tích hợp dịch vụ web.\\
+C-02 & Phạm vi F08 cần xác nhận trên APK v1.0.2 & Bản thảo mô tả chọn ảnh/file trong app và hoãn nhận qua Share; chưa dùng mô tả này làm kết luận nghiệm thu.\\
+C-03 & Giới hạn nhắc nhở ở mức tự đặt lịch cho từng nội dung, chưa làm lịch nhắc tổng hợp định kỳ & Khảo sát Assignment 1 cho thấy tỷ lệ người dùng chọn tự đặt nhắc từng mục là cao nhất với 42,6\% và 46,8\% lo ngại thông báo làm phiền; thu gọn phạm vi giúp đảm bảo chất lượng bản MVP đúng hạn.\\
+C-04 & Bổ sung thao tác xóa nội dung có xác nhận và màn hình quản lý thẻ tập trung & Dù chưa được tách thành yêu cầu riêng trong danh sách User Stories của Assignment 1, đây là các thao tác thiết yếu để người dùng dọn dẹp dữ liệu và sắp xếp lại hệ thống thẻ khi sử dụng thực tế. \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+

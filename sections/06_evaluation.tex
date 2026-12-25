@@ -1,0 +1,122 @@
+\chapter{Đánh giá sản phẩm và Hướng phát triển}
+\section{Phân phối sản phẩm}
+Ứng dụng được phân phối trực tiếp bằng APK qua GitHub Releases; backend metadata triển khai độc lập trên Render. Landing page nằm tại \url{https://savecue-team.github.io/SaveCue-LandingPage/}. Bản nộp được nhóm chọn là v1.0.2. Việc có liên kết trong tài liệu chưa thay thế việc kiểm khả năng tải, cài và dùng độc lập trước hạn nộp.
+\placeholder{Bổ sung poster PDF khổ A0, kênh phản hồi và ảnh landing page đã cập nhật đúng v1.0.2; xác nhận hướng dẫn cài APK, ảnh app thật và liên kết tải công khai.}
+
+\section{User testing và phản hồi}
+\subsection{Thiết kế và mẫu tham gia}
+User testing diễn ra ngày 23--24/12/2026 với \textbf{7 người ngoài nhóm}: 6 sinh viên và 1 người vừa học vừa làm. Người tham gia thực hiện các task lưu, tổ chức/tìm, đổi trạng thái và nhắc trên APK v1.0.0 (build \texttt{cd356b36}, commit \texttt{459cd55}), sau đó điền form SUS và câu hỏi sản phẩm. Cả 7 đồng ý sử dụng câu trả lời ẩn danh. Mã P1--P7 được đánh lại theo thứ tự nộp vì có hai người nhập cùng mã P2 trong form.
+
+Dữ liệu dùng trong báo cáo là \evidence{user-testing/results.csv}{CSV ẩn danh}, \evidence{user-testing/task-script.md}{kịch bản task} và \evidence{user-testing/summary.md}{bản tổng hợp}. Không công bố thông tin liên hệ của người tham gia. Khảo sát 47 phản hồi ở A1 phục vụ xác định nhu cầu, khác với 7 người trực tiếp dùng app ở A3.
+
+\subsection{Kết quả định lượng}
+\begin{table}[htbp]\centering\small
+\caption{SUS của từng người tham gia (thang 0--100)}
+\begin{tabular}{lrrrrrrr}\toprule
+Người & P1 & P2 & P3 & P4 & P5 & P6 & P7\\\midrule
+SUS & 67,5 & 72,5 & 52,5 & 85 & 47,5 & 55 & 67,5\\\bottomrule
+\end{tabular}\end{table}
+
+SUS trung bình \textbf{63,9}, trung vị 67,5; điểm cá nhân dao động 47,5--85. SUS được tính bằng tổng điểm hiệu chỉnh câu lẻ (điểm trừ 1) và câu chẵn (5 trừ điểm), nhân 2,5. Đây là tín hiệu về khả năng sử dụng trong mẫu nhỏ, không phải phần trăm người hoàn thành task.
+
+\begin{table}[htbp]\centering\small
+\caption{Đánh giá sản phẩm, thang 1--5}
+\begin{tabularx}{\linewidth}{X c}\toprule
+Khía cạnh & Trung bình\\\midrule
+Gom nội dung một chỗ & 3,7\\
+Tìm lại nhanh hơn & 3,1\\
+Nhắc giúp nhớ xem lại & 3,1\\
+Alias/tag đáng công & 3,1\\
+Thông báo không phiền & 3,3\\
+Yên tâm riêng tư & 3,3\\
+Hài lòng chung & 3,0\\\bottomrule
+\end{tabularx}\end{table}
+
+Ba người muốn dùng tiếp tuần tới, bốn người trả lời có thể, không có người chọn không. Đây là ý định tự báo cáo; chưa chứng minh mức duy trì thực tế. Form không ghi tỷ lệ hoàn thành, số lần cần trợ giúp hoặc thời gian từng task, nên báo cáo không suy ra các chỉ số này.
+
+\subsection{Phát hiện về khả năng sử dụng}
+\begin{table}[htbp]\centering\small
+\caption{Vấn đề nổi bật từ user testing và hướng xử lý}
+\begin{tabularx}{\linewidth}{P{.12\linewidth} P{.36\linewidth} X}\toprule
+Mã / số người & Vấn đề & Xử lý và trạng thái\\\midrule
+UT-01, 3/7 & Nút Thêm che thao tác ở thẻ cuối & A1/I-06 tăng khoảng trống; PASS trên Samsung Android 13.\\
+UT-02, 2/7 & Bố cục rối, tìm kiếm/bộ lọc chiếm nhiều chỗ & B1/B3 thu gọn bộ lọc; kiểm chức năng PASS, chưa có SUS sau sửa.\\
+UT-03, 2/7 & Muốn có dark mode & Ghi backlog, ưu tiên sau ổn định MVP.\\
+UT-04, 1/7 & Trạng thái/thao tác thông báo không nhất quán & A2--A5/I-07; A3/A4 PASS, A2/A5 chờ kiểm riêng.\\
+UT-05, 1/7 & Chỉ nhận nhắc khi mở app & Chưa xác nhận nguyên nhân; cần ghi thiết bị, quyền và cấu hình pin, chưa quy lỗi chắc chắn cho hãng máy.\\
+UT-06, 1/7 & Tag emoji/ký tự đặc biệt không hiện & Cần tái hiện, theo dõi bằng issue.\\\bottomrule
+\end{tabularx}\end{table}
+
+Giá trị gom nội dung có điểm cao nhất trong các câu hỏi sản phẩm; hài lòng chung chỉ đạt 3,0/5. Các phản hồi là căn cứ ưu tiên sửa thao tác bị che và độ tin cậy thông báo trước khi mở rộng tính năng. Mẫu thuận tiện, chủ yếu là sinh viên và thời gian dùng ngắn làm hạn chế khả năng khái quát.
+
+\section{Monitoring và phân tích số liệu}
+\subsection{Mục tiêu và nguồn dữ liệu}
+Firebase Analytics theo dõi tương tác; Crashlytics hỗ trợ quan sát độ ổn định; UptimeRobot và log backend bổ sung tính sẵn sàng kỹ thuật. Event nghiệp vụ được thiết kế không chứa URL, tiêu đề hoặc alias. Tuy nhiên URL được gửi đến backend khi yêu cầu metadata, nên không mô tả toàn bộ hệ thống là không truyền dữ liệu ra ngoài thiết bị.
+
+Khoảng dữ liệu Analytics là 21--25/12/2026; Crashlytics 19--25/12; Returning users 18--24/12. Analytics ghi 873 event, 19 người dùng hoạt động, 19 người dùng mới và 38 \texttt{session\_start}. Chưa tách người nội bộ hoặc xác định số thiết bị vật lý; 19 người dùng Analytics không đồng nghĩa 19 người test ngoài nhóm. DebugView được dùng cho retest, không cộng vào tổng lịch sử.
+
+\begin{table}[htbp]\centering\small
+\caption{Các event nghiệp vụ trong Analytics 21--25/12}
+\begin{tabularx}{\linewidth}{X r r}\toprule
+Event & Lượt & Người dùng\\\midrule
+\texttt{bookmark\_search} &81&10\\
+\texttt{content\_opened} &70&13\\
+\texttt{save\_success} &66&14\\
+\texttt{status\_changed} &61&13\\
+\texttt{share\_received} &52&13\\
+\texttt{reminder\_set} &30&11\\
+\texttt{reminder\_opened} &15&9\\
+\texttt{notification\_permission} &9&8\\
+\texttt{metadata\_failed} &4&1\\
+\texttt{search\_result\_opened} &4&3\\
+\texttt{save\_failed} &2&2\\\bottomrule
+\end{tabularx}\end{table}
+
+\evfigure{firebase-events-overview.png}{Báo cáo event Analytics dùng làm căn cứ số lượt; mẫu chưa lọc người nội bộ.}{.95}
+
+\subsection{Tương tác người dùng}
+\textbf{M1 -- Lưu nội dung.} Tỷ số event là $66/(66+2)=97{,}06\%$. Có 14/19 người dùng ghi nhận lưu thành công. Do validation trước A7 thiếu tracking ở một nhánh, tỷ số có thể cao hơn thực tế; chưa tách share/manual. Đây chưa phải tỷ lệ thành công thực tế đã được xác nhận. Bản sửa A7 không làm thay đổi chất lượng dữ liệu lịch sử.
+
+\textbf{M2 -- Tìm và mở.} Có 81 event tìm và 4 event mở kết quả, tỷ số 4,94\%. Mỗi lần sửa từ khóa/bộ lọc có thể tạo thêm event tìm; event mở kết quả hiện chỉ bao phủ một số cách mở. Vì vậy đây không phải tỷ lệ hoàn thành task. Chưa có trung vị thời gian tìm và chưa đủ căn cứ kết luận đạt mục tiêu ban đầu 80\% hoặc dưới 30 giây.
+
+\textbf{M3 -- Đổi trạng thái.} Có 61 lượt từ 13 người dùng, cho thấy tính năng được sử dụng. Chưa có phân loại \texttt{entry=card/detail}, nên chưa kiểm chứng mục tiêu hơn 50\% thao tác qua thẻ.
+
+\textbf{M4 -- Nhắc nhở.} Có 30 lượt đặt nhắc từ 11 người và 15 lượt mở từ 9 người, tỷ số 50\%. Có 9 event quyền thông báo từ 8 người. Tỷ số mở/đặt không phải tỷ lệ giao thông báo hoặc tỷ lệ mở theo từng lịch: lịch có thể đã sửa, hủy hoặc chưa đến giờ. Kiểm thử thiết bị thật ở chương 5 bổ sung bằng chứng thời điểm nhận, không thay thế mẫu số hành vi.
+
+\subsection{Độ tin cậy và hiệu năng kỹ thuật}
+\textbf{M5 -- Metadata.} Có 4 event lỗi từ 1 người dùng. Thiếu tổng số request và phân loại nguồn/mã lỗi nên chưa tính được tỷ lệ lỗi hoặc xác nhận mục tiêu dưới 20\%. App vẫn giữ bookmark khi lấy metadata thất bại theo thiết kế local-first.
+
+\textbf{M6 -- Hiệu năng API.} Chưa có p50/p95 từ log backend cùng kỳ; các lần gọi curl và health check là phép đo riêng lẻ, không thay thế phân vị của tải thực tế. UptimeRobot báo Up 100\%, 0 sự cố trong phạm vi ghi nhận từ 23/12; nguồn hiện là log, chưa có ảnh dashboard bổ sung. Không suy ra backend luôn sẵn sàng trong mọi khoảng thời gian.
+
+\textbf{M7 -- Crashlytics.} Dashboard hiển thị 100\% crash-free users/sessions trong khoảng 19--25/12, nhưng chưa có mẫu số rõ và chưa xác minh đầu cuối bằng non-fatal/fatal có kiểm soát. Kết luận phù hợp là chưa quan sát crash trong dữ liệu đang hiển thị; không kết luận ứng dụng không thể crash.
+
+\evfigure{firebase-crashlytics.png}{Dashboard Crashlytics: tín hiệu quan sát trong khoảng đo; kiểm thử lỗi chủ động còn chờ.}{.9}
+
+\textbf{M8 -- Quay lại.} Báo cáo 18--24/12 ghi 18 người dùng mới và 6 người quay lại. Hai nhóm có thể trùng nhau; không lấy 6/18 làm retention rate. Chưa có cohort chứng minh quay lại sau ít nhất một ngày hoặc retention tuần 2.
+
+\subsection{Hạn chế đo lường và bước tiếp theo}
+Tại thời điểm ảnh minh chứng, Custom Definitions trống; chưa xác nhận cấu hình và dữ liệu mới sau đăng ký. Không giữ khẳng định ``đã cấu hình 11 dimensions, 3 metrics'' của bản Word khi chưa có bằng chứng. Cần bổ sung định nghĩa tham số, log backend, gom phiên tìm kiếm và chuẩn hóa cách ghi mở kết quả. Việc thêm Custom Definitions không hồi tố dữ liệu cũ.
+
+\section{Cải tiến từ bằng chứng và kết quả kiểm lại}
+\begin{table}[htbp]\centering\small
+\caption{Các vòng cải tiến và phạm vi xác minh}
+\begin{tabularx}{\linewidth}{P{.1\linewidth} P{.25\linewidth} P{.25\linewidth} X}\toprule
+Mã & Bằng chứng & Thay đổi & Kết quả\\\midrule
+I-06/A1 & 3/7 phản hồi nút nổi che thẻ & Tăng khoảng trống cuối danh sách & PASS trên Samsung Android 13; chưa có user test sau sửa để chứng minh SUS tăng.\\
+I-04 & Nhắc trễ khoảng 1 phút & Bổ sung cấu hình exact alarm (PR \#11) & Xiaomi PASS 3/3 theo phút; Samsung nhận đúng 15:24.\\
+I-10/A7 & UI chặn URL sai nhưng thiếu event & Tracking ở nhánh validation (PR \#14) & Quan sát reason invalid\_url và hồi quy lưu hợp lệ; tham số entry/chống trùng chờ minh chứng riêng.\\
+I-05/N1 & Đổi alias sau đặt nhắc vẫn tên cũ & Đã sửa trong v1.0.2, PR fix/backlog-n1-n5 & Chưa có kết quả retest trên v1.0.2.\\\bottomrule
+\end{tabularx}\end{table}
+
+Nhóm đã có các chuỗi bằng chứng từ phát hiện tới bản sửa và kiểm lại, đặc biệt I-06 và I-10. Những trường hợp mới có code sửa được phân biệt với trường hợp đã kiểm chứng. Thay đổi chức năng không tự chứng minh mức hài lòng hoặc hiệu quả dài hạn đã tăng.
+
+\section{Đánh giá mục tiêu sản phẩm và ưu tiên tiếp theo}
+\textbf{Hữu ích:} Người dùng đánh giá cao việc gom nội dung; số event lưu/mở cho thấy các luồng được sử dụng. Chưa chứng minh tiết kiệm thời gian tìm lại hoặc hình thành thói quen dài hạn.
+
+\textbf{Dễ dùng:} SUS 63,9 và phản hồi bố cục/thao tác chỉ ra dư địa cải thiện. Các sửa A1/B1/B3 đã xử lý một số vấn đề; cần user test sau sửa trước khi kết luận trải nghiệm được cải thiện định lượng.
+
+\textbf{Đáng tin cậy:} Test tự động và retest thiết bị tạo bằng chứng về logic và luồng chính. Vẫn còn giới hạn telemetry, phụ thuộc nguồn metadata và hành vi quyền/pin trên Android.
+
+Ưu tiên trước khi nộp là định danh và kiểm v1.0.2, retest N1, kiểm tình huống từ chối quyền khi tạo bookmark và chốt phạm vi F08. Sau đó ưu tiên lỗi dữ liệu/thông báo, tính chính xác của monitoring và khả năng dùng; dark mode, thao tác hàng loạt, xuất/nhập dữ liệu và đồng bộ được cân nhắc ở các bản sau. Các vấn đề chưa xử lý phải có issue thật với bước tiếp theo; ô giữ chỗ trong tài liệu chưa thay thế issue tracker.
+
+Nguồn chi tiết: \evidence{monitoring.md}{monitoring và giới hạn dữ liệu}, \evidence{improvements.md}{cải tiến}, \evidence{backlog-25-12.md}{backlog và trạng thái kiểm thử}.

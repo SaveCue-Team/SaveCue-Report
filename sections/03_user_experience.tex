@@ -1,0 +1,104 @@
+\chapter{Trải nghiệm người dùng (User Experience)}
+\begin{quote}\small Phạm vi ảnh/file trong chương này được kế thừa từ bản thảo nhóm và đang chờ xác nhận trên v1.0.2; chưa coi các mô tả đó là kết quả kiểm thử.\end{quote}
+
+
+\section{Các màn hình chính}
+
+Bản thảo nhóm mô tả 7 màn hình chức năng của SaveCue xoay quanh thanh điều hướng 3 tab chính: Trang chủ, Thông báo, Cài đặt, kết hợp các luồng thao tác nhanh qua modal và deep link:
+
+
+Home Screen (Màn hình chính): Hiển thị danh sách thư viện bookmark kèm thẻ thống kê tổng quan. Màn hình tích hợp thanh tìm kiếm không dấu, bộ lọc nhanh theo loại nội dung (Video, Bài viết, Ảnh, Tệp / PDF; phạm vi ảnh/file chờ xác nhận), bộ lọc nâng cao (Nguồn, Trạng thái, Tag) và cho phép người dùng thao tác đổi trạng thái nhanh ngay trên từng BookmarkCard.
+
+
+Add Bookmark Screen (Màn hình thêm nội dung): Cho phép tạo bookmark mới thông qua nút Thêm trên màn hình chính hoặc kích hoạt tự động từ Android Share Intent (qua đường dẫn /add?url=...\&subject=...). Người dùng có thể dán/nhập URL để tự động bóc tách metadata, chọn ảnh hoặc tài liệu từ thiết bị, đặt tên gợi nhớ (alias), gắn hoặc tạo nhanh thẻ (tag) và thiết lập lịch nhắc nhở tùy chọn.
+
+
+Bookmark Detail Screen (Màn hình chi tiết bookmark): Cung cấp góc nhìn đầy đủ về một nội dung đã lưu (bao gồm ảnh thu nhỏ, tiêu đề gốc, alias, nguồn, ngày lưu, danh sách thẻ và giờ nhắc). Tại đây, người dùng có thể mở lại nội dung trong ứng dụng gốc hoặc trình duyệt, chia sẻ lại liên kết, thay đổi trạng thái, chuyển sang chế độ chỉnh sửa hoặc thực hiện xóa có hộp thoại xác nhận.
+
+
+Edit Bookmark Screen (Màn hình chỉnh sửa bookmark): Hỗ trợ cập nhật lại alias, thẻ, trạng thái và lịch nhắc nhở cho bookmark. Màn hình được trang bị cơ chế bảo vệ dữ liệu với hộp thoại xác nhận trước khi lưu ("Xác nhận lưu thay đổi?") và cảnh báo khi người dùng thoát ngang lúc đang thao tác ("Hủy chỉnh sửa?").
+
+
+Tag Management Screen (Màn hình quản lý thẻ): Quản lý tập trung toàn bộ hệ thống thẻ hiện có. Người dùng có thể thêm mới, đổi tên thẻ (hệ thống tự động đồng bộ tên mới sang tất cả bookmark đang gắn thẻ đó) hoặc xóa thẻ (gỡ liên kết thẻ nhưng vẫn giữ nguyên bookmark) đi kèm các bước kiểm tra ràng buộc tính hợp lệ.
+
+
+Notification Screen (Màn hình thông báo): Hiển thị danh sách các lịch nhắc nhở đã đến hạn ("Nhắc riêng"), hỗ trợ đánh dấu đã đọc và cho phép nhấn vào từng mục để điều hướng trực tiếp đến màn hình chi tiết của bookmark tương ứng.
+
+
+Settings Screen (Màn hình cài đặt): Là điểm truy cập vào khu vực Quản lý thẻ, cung cấp lối tắt mở nhanh trang cài đặt quyền thông báo hệ thống của Android (APP\_NOTIFICATION\_SETTINGS) và bố trí sẵn không gian cho các tính năng mở rộng trong những phiên bản tiếp theo.
+
+
+\section{Các luồng người dùng chính}
+
+Luồng 1: Lưu nhanh qua Android Share Intent \& Nhập thủ công
+
+
+\begin{itemize}
+
+\item Người dùng đang xem video trên YouTube, TikTok, bài đăng Facebook hoặc bài báo trên Chrome $\rightarrow$ chọn Chia sẻ (Share) $\rightarrow$ chọn SaveCue.
+
+\item SaveCue tự động trích xuất URL hợp lệ (kể cả khi ứng dụng nguồn gửi kèm đoạn text dài), đọc tiêu đề dự phòng từ EXTRA\_SUBJECT, gọi POST /metadata hiển thị ảnh thu nhỏ \& tiêu đề và tự nhận diện nguồn.
+
+\item Người dùng có thể bấm Lưu ngay (alias, tag và lịch nhắc hoàn toàn tùy chọn) hoặc nhập thêm tên gợi nhớ, chọn/tạo thẻ rồi lưu. Nội dung xuất hiện ngay đầu danh sách Trang chủ với trạng thái mặc định Chưa xem.
+
+\item Khi không dùng Share Intent, người dùng bấm nút Thêm trên Trang chủ để dán URL (chấp nhận cả tên miền ngắn như tuoitre.vn, tự thêm \url{https://)} hoặc chọn ảnh/tài liệu PDF từ máy.
+
+\end{itemize}
+
+\placeholder{Bổ sung ảnh giao diện thật cho luồng  3.1a – 3.1c; không dùng ảnh prototype thay ảnh app.}
+
+Luồng 2: Tìm kiếm không dấu, Lọc đa tiêu chí \& Đổi trạng thái nhanh
+
+
+\begin{itemize}
+
+\item Trên HomeScreen, người dùng gõ từ khóa không dấu vào ô tìm kiếm (ví dụ gõ nau an hoặc do an) $\rightarrow$ danh sách lọc tức thì theo tiêu đề, alias, tên tệp và thẻ có dấu tương ứng.
+
+\item Kết hợp lọc nhanh theo loại nội dung (Video, Bài viết, Ảnh, Tệp / PDF) hoặc bộ lọc nâng cao (Nguồn, Trạng thái, Tag).
+
+\item Để đánh dấu tiến độ xem, người dùng chạm trực tiếp vào nhãn trạng thái trên BookmarkCard để chuyển đổi giữa Chưa xem / Đang xem / Đã xem mà không cần mở menu ẩn hay vào màn hình chi tiết.
+
+\item Người dùng truy cập màn hình Chi tiết từ thao tác tương ứng trên thẻ và dùng Mở nội dung để quay lại ứng dụng nguồn hoặc trình duyệt; cần đối chiếu hành vi chạm thẻ trên bản nộp cuối.
+
+\end{itemize}
+
+\placeholder{Bổ sung ảnh giao diện thật cho luồng  3.2a – 3.2c; không dùng ảnh prototype thay ảnh app.}
+
+Luồng 3: Đặt nhắc nhở cục bộ \& Quay lại từ thông báo
+
+
+\begin{itemize}
+
+\item Tại màn hình Thêm hoặc Sửa bookmark, người dùng bật Nhắc xem lại và chọn ngày/giờ cụ thể bằng ReminderEditor (@react-native-community/datetimepicker).
+
+\item Trên Android 13+, chức năng nhắc phụ thuộc quyền POST\_NOTIFICATIONS. Luồng giới thiệu quyền đã được bổ sung ở A8; báo cáo chưa có xác nhận retest riêng A8 trên APK v1.0.2.
+
+\item Đến thời điểm hẹn, ứng dụng dự kiến hiển thị nhắc bằng tiếng Việt, sử dụng alias hoặc tên nội dung. Kiểm thử Xiaomi xác nhận thông báo nền và màn hình khóa đúng phút; Samsung Android 13 ghi nhận đúng 15:24 nhưng chưa hiển thị alias. Bản sửa cập nhật alias sau khi đặt nhắc là N1 trong v1.0.2; chưa có kết quả retest bản sửa. Không suy rộng kết quả sang trạng thái force-stop.
+
+\item Người dùng chạm vào thông báo $\rightarrow$ SaveCue mở thẳng BookmarkDetailScreen của đúng nội dung đó (đồng thời ghi nhận sự kiện reminder\_opened).
+
+\end{itemize}
+
+\placeholder{Bổ sung ảnh giao diện thật cho luồng  3.3a – 3.3c; không dùng ảnh prototype thay ảnh app.}
+
+\section{So sánh với thiết kế Figma (Assignment 2) và lý do thay đổi}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Các thay đổi giữa Figma A2 và ứng dụng cài đặt thực tế}
+\begin{tabular}{P{0.07\linewidth}P{0.2\linewidth}P{0.23\linewidth}P{0.24\linewidth}P{0.15\linewidth}}
+\toprule
+\textbf{\#} & \textbf{Điểm khác} & \textbf{Bản thiết kế Figma A2} & \textbf{Bản cài đặt thực tế (SaveCue-Android)} & \textbf{Lý do thay đổi} \\
+\midrule
+1 & Đổi trạng thái bookmark & Nằm ẩn bên trong menu "…" trên thẻ, gây 0/3 người tự làm được ở T3 khi test prototype A2. & Đưa nút/nhãn đổi trạng thái trực tiếp ra mặt ngoài BookmarkCard và giữ thêm lựa chọn đầy đủ ở màn hình Chi tiết. & Áp dụng kết quả usability test A2, giúp giảm số thao tác và dễ đo lường qua metric M3.\\
+2 & Mục nhắc nhở tổng hợp / tự động trong Cài đặt & Figma thể hiện cả phần cấu hình "Nhắc tự động" và "Nhắc riêng theo lịch". & Chỉ nhắc riêng từng nội dung nằm trong phạm vi MVP; cách hiển thị mục chưa hỗ trợ trong Cài đặt cần đối chiếu bản v1.0.2. & Phản ánh trung thực quyết định thu gọn phạm vi MVP (C-03: chỉ làm nhắc riêng từng nội dung), tránh gây lỗi treo hoặc hiểu nhầm chức năng bị hỏng.\\
+3 & Nhập tệp cục bộ (Ảnh/PDF) & Thiết kế dự kiến hỗ trợ ảnh/file. & Chờ nhóm xác nhận hành vi v1.0.2 qua Share và bộ chọn trong app. & Chưa kết luận trạng thái triển khai. \\ \bottomrule
+\end{tabular}\end{table}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{Các thay đổi giữa Figma A2 và ứng dụng cài đặt thực tế (tiếp)}
+\begin{tabular}{P{0.07\linewidth}P{0.2\linewidth}P{0.23\linewidth}P{0.24\linewidth}P{0.15\linewidth}}
+\toprule
+\textbf{\#} & \textbf{Điểm khác} & \textbf{Bản thiết kế Figma A2} & \textbf{Bản cài đặt thực tế (SaveCue-Android)} & \textbf{Lý do thay đổi} \\
+\midrule
+4 & Hộp thoại xác nhận chỉnh sửa \& xóa & Prototype tập trung vào luồng chính (happy path), chưa thiết kế đủ trạng thái hủy chỉnh sửa/xác nhận xóa. & Bổ sung ConfirmDialog khi xóa bookmark, khi xác nhận lưu chỉnh sửa và khi thoát giữa chừng lúc có thay đổi chưa lưu. & Phòng tránh thao tác nhầm gây mất dữ liệu trên màn hình cảm ứng di động.\\
+5 & Chế độ tối (Dark Mode) & Được 1/3 người test prototype A2 đề xuất & Cố định giao diện sáng & Đảm bảo độ tương phản chữ/màu thẻ nhất quán trên mọi dòng máy Android trong phạm vi MVP; tránh lỗi chữ khó đọc khi người dùng bật dark mode hệ thống. \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+

@@ -1,0 +1,219 @@
+\chapter{Kiến trúc hệ thống và Thực thi}
+\begin{quote}\small Phạm vi ảnh/file trong chương này được kế thừa từ bản thảo nhóm và đang chờ xác nhận trên v1.0.2; chưa coi các mô tả đó là kết quả kiểm thử.\end{quote}
+
+
+\section{Kiến trúc tổng thể hệ thống}
+
+SaveCue được triển khai theo mô hình Cross-platform cho Android, thiết kế theo phong cách kiến trúc Local-first Mobile Application kết hợp Stateless Metadata Proxy. Dữ liệu bookmark của người dùng (bookmark, thẻ, tệp đính kèm, lịch nhắc) đều nằm hoàn toàn trên thiết bị Android; phía máy chủ chỉ duy trì một dịch vụ web phi trạng thái (stateless) hỗ trợ trích xuất thông tin công khai từ URL khi có kết nối mạng.
+
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{figures/image2.png}\caption{Kiến trúc tổng thể SaveCue; sơ đồ từ bản thảo nhóm.}\end{figure}
+
+Hệ thống gồm bốn nhóm thành phần chính (Hình 2.1):
+
+
+Thiết bị di động (Mobile Device):
+
+
+\begin{itemize}
+
+\item SaveCue App: Trung tâm của hệ thống, gồm ba khối chính: UI (React Native \& Expo) phụ trách hiển thị và tương tác người dùng; Core (TypeScript \& Zustand) điều phối logic nghiệp vụ, quản lý trạng thái, nhận chia sẻ và nhắc nhở cục bộ; Local DB (SQLite kết hợp lưu trữ tệp cục bộ) đóng vai trò nguồn dữ liệu chính trên thiết bị.
+
+\item Other apps (YouTube, TikTok, Facebook, trình duyệt…): Tương tác hai chiều với SaveCue ngay trong hệ điều hành Android thông qua OS share intent (gửi liên kết vào SaveCue để lưu nhanh) và chức năng mở lại nội dung đã lưu bằng ứng dụng gốc hoặc trình duyệt.
+
+\end{itemize}
+
+Dịch vụ máy chủ (Backend Service):
+
+
+\begin{itemize}
+
+\item Vận hành SaveCue metadata API (Node.js \& Fastify) theo mô hình hoàn toàn phi trạng thái (không có cơ sở dữ liệu người dùng, không quản lý tài khoản). Khi nhận yêu cầu metadata extraction từ ứng dụng, dịch vụ truy vấn trực tiếp tới Target websites and oEmbed (fetch metadata) để trích xuất tiêu đề, ảnh đại diện và nguồn nội dung, sau đó trả kết quả JSON về cho ứng dụng.
+
+\end{itemize}
+
+Nguồn nội dung đích (Target websites and oEmbed):
+
+
+\begin{itemize}
+
+\item Các trang web công khai và điểm cuối oEmbed (YouTube, TikTok…) nằm ngoài Internet, nơi Backend Service lấy dữ liệu mô tả cho liên kết.
+
+\end{itemize}
+
+Hạ tầng quan trắc và vận hành (Firebase \& UptimeRobot):
+
+
+\begin{itemize}
+
+\item Firebase (Analytics \& Crashlytics): Nhận anonymous events \& crash reports từ SaveCue App phục vụ đánh giá hành vi sử dụng và độ ổn định mà không thu thập URL hay nội dung riêng tư.
+
+\item UptimeRobot: Thực hiện health check định kỳ tới SaveCue metadata API để giám sát tính sẵn sàng và duy trì trạng thái hoạt động liên tục của dịch vụ.
+
+\end{itemize}
+
+\section{Kiến trúc ứng dụng Android}
+
+Ứng dụng trên thiết bị di động được tổ chức theo kiến trúc phân lớp 4 tầng (Layered Architecture) nhằm tách biệt rõ ràng giữa giao diện, quản lý trạng thái, nghiệp vụ miền và tầng lưu trữ/mạng.
+
+
+Tầng Giao diện (UI): Chứa các màn hình chức năng và bộ thành phần giao diện dùng chung. Các màn hình không gọi trực tiếp câu lệnh SQL hay fetch, chỉ nhận dữ liệu và phát hành động thông qua hook useLibrary().
+
+
+Tầng Trạng thái (State): Lớp adapter coreBindings đóng vai trò cầu nối giữa mô hình dữ liệu của tầng UI (libraryStore) với lõi lưu trữ (bookmarksStore trên Zustand) và dịch vụ nhắc nhở (reminderService).
+
+
+Tầng Nghiệp vụ (Core): Tập trung các hàm nghiệp vụ và các mô-đun giao tiếp trực tiếp với Android  bao gồm: tiếp nhận Share Intent, lên lịch thông báo cục bộ, mở ứng dụng gốc và bao bọc ghi nhận sự kiện Firebase.
+
+
+Tầng Lưu trữ và Mạng (Local DB and Network): Quản lý kết nối SQLite với migration, sao chép tệp cục bộ bền vững và giao tiếp HTTP với backend /metadata. Phạm vi lưu ảnh/file của v1.0.2 đang chờ nhóm xác nhận.
+
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{figures/image3.png}\caption{Các tầng của ứng dụng Android; đối chiếu với triển khai bản nộp.}\end{figure}
+
+\section{Luồng dữ liệu, Quản lý trạng thái và Lưu trữ cục bộ}
+
+\subsection{Luồng dữ liệu lưu nội dung và Quản lý trạng thái}
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{figures/image4.png}\caption{Luồng lưu liên kết và cập nhật metadata.}\end{figure}
+
+\subsection{Cơ sở dữ liệu cục bộ}
+
+Ứng dụng sử dụng SQLite để lưu trữ dữ liệu có cấu trúc ngay trên thiết bị, giúp đảm bảo khả năng truy xuất nhanh và hoạt động ngoại tuyến. Cấu trúc các bảng và mối quan hệ dữ liệu được thể hiện chi tiết trong Hình 2.4.
+
+
+Lưu trữ tệp cục bộ: Ảnh và tệp tài liệu người dùng chọn từ thiết bị được sao chép vào thư mục bền vững Paths.document/bookmark-files/<uuid>/<safeFileName>, giữ tên tệp để phục vụ trình xem PDF/chia sẻ. Mô tả cơ chế này từ bản thảo cần xác nhận trên source và APK v1.0.2.
+
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{figures/image5.png}\caption{Mô hình dữ liệu trong bản thảo; các trường ảnh/file chờ xác nhận phạm vi v1.0.2.}\end{figure}
+
+\section{Backend Service và các tích hợp khác}
+
+\subsection{Kiến trúc Backend Web Service}
+
+Backend Service được triển khai tại \url{https://savecue-metadata.onrender.com} (Render) bằng Node.js, TypeScript và Fastify, tổ chức thành 3 lớp: định tuyến HTTP (`routes/`), dịch vụ trích xuất (`services/`) và lớp bảo vệ an ninh mạng (`security/`)
+
+
+API Contract:
+
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Danh sách api contract của Backend Service.}
+\begin{tabular}{P{0.15\linewidth}P{0.10\linewidth}P{0.07\linewidth}P{0.28\linewidth}P{0.30\linewidth}}
+\toprule
+\textbf{Endpoint} & \textbf{Method} & \textbf{Code} & \textbf{Phản hồi} & \textbf{Mô tả} \\
+\midrule
+/health & GET & 200 & \{ "ok": true \} & Health check cho Render \& UptimeRobot (logLevel: 'warn' để giữ log sạch).\\
+/metadata & POST & 200 & \{ "url", "title", "thumbnailUrl", "source" \} & Cập nhật thông tin bookmark, đặt metadataStatus = DONE.\\
+/metadata & POST & 400 & \{ "message": "..." \} & URL thiếu, sai định dạng, giao thức không hợp lệ hoặc IP bị chặn.\\
+/metadata & POST & 422 & \{ "message": "..." \} & Trang nguồn chặn (403/404), non-HTML hoặc không có metadata.\\
+/metadata & POST & 429 & \{ "message": "..." \} & Vượt 30 req/phút/IP thật hoặc quá 15 kết nối đồng thời.\\
+/metadata & POST & 504 & \{ "message": "..." \} & Trang nguồn phản hồi chậm hơn ngưỡng timeout. \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\subsection{Tổng hợp các nền tảng tích hợp khác}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Danh sách các nền tảng tích hợp của hệ thống}
+\begin{tabular}{P{0.21\linewidth}P{0.24\linewidth}P{0.47\linewidth}}
+\toprule
+\textbf{Điểm tích hợp} & \textbf{Cơ chế} & \textbf{Mô tả} \\
+\midrule
+Android Share Intent (chiều vào) & ACTION\_SEND (text/*) & Tích hợp expo-share-intent kèm custom config plugin plugins/withShareSubject.js và MainActivity.kt (onCreate và onNewIntent) để sao chép EXTRA\_SUBJECT sang EXTRA\_TITLE, đảm bảo nhận được tiêu đề trang/video từ các ứng dụng nguồn Android.\\
+Mở lại ứng dụng gốc (chiều ra) & Deep Link \& Custom Tab & Chuỗi fallback 3 tầng trong openContent.ts (Deep Link app gốc $\rightarrow$ Trình duyệt hệ thống $\rightarrow$ expo-web-browser Custom Tab), kết hợp custom config plugin plugins/withOpenContentQueries.js khai báo <queries> trong AndroidManifest.xml nhằm vượt giới hạn Package Visibility từ Android 11+.\\
+Hệ thống Thông báo Android & Alarm Manager / Local Notifications & Dùng expo-notifications với kênh "Nhắc xem lại", xin quyền POST\_NOTIFICATIONS trên Android 13+ cho tính năng nhắc; luồng giới thiệu quyền A8 chờ kiểm riêng, khai báo USE\_EXACT\_ALARM / SCHEDULE\_EXACT\_ALARM để hẹn giờ chính xác và dùng expo-intent-launcher (APP\_NOTIFICATION\_SETTINGS) mở thẳng cài đặt thông báo khi cần. \\ \bottomrule
+\end{tabular}\end{table}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{Danh sách các nền tảng tích hợp của hệ thống (tiếp)}
+\begin{tabular}{P{0.21\linewidth}P{0.24\linewidth}P{0.47\linewidth}}
+\toprule
+\textbf{Điểm tích hợp} & \textbf{Cơ chế} & \textbf{Mô tả} \\
+\midrule
+Backend Metadata Service & HTTPS POST /metadata & metadataApi.ts dùng fetch + AbortController (timeout 10s), nạp URL qua biến EXPO\_PUBLIC\_METADATA\_URL trong eas.json.\\
+Firebase Analytics \& Crashlytics & Native SDK (@react-native-firebase) & Project savecue-ec421 (google-services.json tiêm bảo mật qua EAS secret GOOGLE\_SERVICES\_JSON trong app.config.js), thu thập 11 sự kiện ẩn danh (src/analytics/events.ts) không chứa URL/tiêu đề/alias.\\
+UptimeRobot & HTTPS GET /health (5 phút/lần) & Giám sát tính sẵn sàng và gọi health check định kỳ cho web service trên Render (Free). \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\section{Công nghệ sử dụng}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Danh sách công nghệ sử dụng cho dự án.}
+\begin{tabular}{P{0.27\linewidth}P{0.67\linewidth}}
+\toprule
+\textbf{Lớp} & \textbf{Công nghệ \& Thư viện sử dụng} \\
+\midrule
+Ứng dụng Android & React Native, Expo, TypeScript, Expo Router, Zustand (số phiên bản cần đối chiếu package-lock của source v1.0.2), react-native-safe-area-context, @expo/vector-icons\\
+Lưu trữ \& Tích hợp thiết bị & expo-sqlite, expo-file-system, expo-document-picker, expo-share-intent, expo-notifications, @react-native-community/datetimepicker, expo-web-browser, expo-intent-launcher\\
+Backend Web Service & Node.js 22, TypeScript 5.8, Fastify 5, @fastify/helmet, @fastify/rate-limit, Zod 4, undici, htmlparser2, ipaddr.js, lru-cache\\
+Quan trắc, Kiểm thử \& Build & @react-native-firebase/analytics, @react-native-firebase/crashlytics, Jest (jest-expo) + node:sqlite, Vitest + Supertest, GitHub Actions, EAS Build (expo-build-properties), Render, UptimeRobot \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\section{Lý giải các quyết định kỹ thuật}
+
+1. Lưu trữ Local-first bằng expo-sqlite (kèm expo-file-system)
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Lưu trữ trên Cloud Database (Firestore/PostgreSQL) hoặc dùng AsyncStorage.
+
+\item Lý do lựa chọn: Kiến trúc này bám sát định hướng không yêu cầu tài khoản, duy trì các thao tác với dữ liệu cục bộ khi offline và bảo vệ tối đa quyền riêng tư cho người dùng SaveCue. So với AsyncStorage vốn chỉ lưu dạng key-value phẳng, SQLite hỗ trợ truy vấn lọc kết hợp nhiều điều kiện, đánh chỉ mục (index) và ràng buộc khóa ngoại mạch lạc cho quan hệ nhiều-nhiều giữa bookmark và tag.
+
+\end{itemize}
+
+2. Stateless Metadata Proxy (timeout 6s) tách khỏi client (timeout 10s)
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Để ứng dụng Android tự gọi trực tiếp tới trang đích để bóc tách (parse) HTML.
+
+\item Lý do lựa chọn: Nhiều trang web thường chặn request từ thiết bị di động hoặc yêu cầu xử lý oEmbed/redirect phức tạp. Việc tách thành một proxy nhẹ trên Node.js giúp chuẩn hóa dữ liệu tập trung, tận dụng bộ nhớ đệm dùng chung (LRU cache) và cô lập rủi ro bảo mật. Đồng thời, thiết lập timeout phía server (6s) nhỏ hơn client (10s) bảo đảm server luôn chủ động trả về mã lỗi 504 rõ ràng thay vì để ứng dụng tự ngắt kết nối một cách mơ hồ.
+
+\end{itemize}
+
+3. Sử dụng Development Build (expo-dev-client) kết hợp 2 Custom Config Plugins
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Dùng Expo Go hoặc chạy prebuild rồi commit trực tiếp thư mục android/ lên Git.
+
+\item Lý do lựa chọn: Do expo-share-intent và @react-native-firebase đều là các native module nên không thể chạy trên Expo Go. Việc viết các config plugin (withShareSubject, withOpenContentQueries) thay vì chỉnh sửa thủ công và commit thư mục android/ giúp mã nguồn luôn sạch sẽ, có thể tái lập hoàn toàn qua lệnh expo prebuild và tuân thủ nguyên tắc không đưa cấu hình native/keystore sinh tự động vào kho mã nguồn.
+
+\end{itemize}
+
+4. Cột dẫn xuất searchText bỏ dấu tiếng Việt kết hợp toán tử LIKE
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Truy vấn LIKE trực tiếp trên cột title/alias hoặc triển khai SQLite FTS5 kèm tokenizer tùy biến.
+
+\item Lý do lựa chọn: Truy vấn LIKE thông thường sẽ không trả về kết quả khi người dùng gõ từ khóa không dấu (ví dụ: tìm "nau an" cho tiêu đề "Nấu ăn"). Trong khi đó, việc cấu hình FTS5 tokenizer riêng cho tiếng Việt lại làm tăng độ phức tạp native không cần thiết ở quy mô vài trăm đến vài nghìn bookmark cá nhân. Giải pháp tiền xử lý chuỗi (chuẩn hóa NFD + chuyển đ $\rightarrow$ d) ngay tại thời điểm ghi dữ liệu mang lại tốc độ tìm kiếm tức thì và chính xác với thói quen gõ tiếng Việt.
+
+\end{itemize}
+
+5. Sử dụng htmlparser2 + Bounded Stream (giới hạn $\leq$ 1 MB, dừng tại </head>)
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Dùng thư viện cheerio hoặc trình duyệt headless (Puppeteer/Playwright).
+
+\item Lý do lựa chọn: Các trình duyệt headless tiêu tốn quá nhiều tài nguyên cho gói Render Free (giới hạn 512 MB RAM) và làm tăng đáng kể độ trễ phản hồi. Việc kết hợp htmlparser2 dạng streaming cùng cơ chế ngắt luồng ngay khi gặp thẻ đóng </head> giúp giữ mức tiêu thụ RAM thấp, tăng tốc độ xử lý và loại bỏ hoàn toàn lỗ hổng DoS tiềm ẩn từ gói phụ thuộc parse5 của cheerio.
+
+\end{itemize}
+
+6. Giới hạn 3 kiến trúc ABI (arm64-v8a, armeabi-v7a, x86\_64) + nén thư viện .so (useLegacyPackaging)
+
+
+\begin{itemize}
+
+\item Phương án thay thế đã cân nhắc: Build mặc định đủ 4 ABI không nén hoặc bật chế độ tối ưu R8/ProGuard mức mạnh.
+
+\item Lý do lựa chọn: Loại bỏ kiến trúc x86 cũ (nhưng vẫn giữ x86\_64 để chạy trên Android Studio Emulator) kết hợp bật nén thư viện native giúp giảm đáng kể dung lượng file APK, tạo thuận lợi cho người dùng tải ứng dụng qua mạng 4G. Cách tiếp cận này cũng tránh được rủi ro R8 tối ưu hóa nhầm dẫn đến lỗi crash lúc thực thi (runtime) với các module native của React Native và Firebase.
+
+\end{itemize}

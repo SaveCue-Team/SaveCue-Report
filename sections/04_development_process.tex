@@ -1,0 +1,66 @@
+\chapter{Quy trình phát triển và Đóng góp thành viên}
+
+\section{Tổ chức dự án và quy trình cộng tác trên GitHub}
+
+Dự án SaveCue được quản lý tập trung dưới GitHub Organization SaveCue-Team theo mô hình đa repository tách biệt theo trách nhiệm:
+
+
+SaveCue: Chứa tài liệu dự án (wiki, docs/decisions.md), nghiên cứu người dùng (research), bộ kiểm thử và đánh giá (evaluation), backend metadata (api/, tests/api/) cùng cấu hình triển khai render.yaml.
+
+
+SaveCue-Android: Chứa toàn bộ mã nguồn ứng dụng Android (React Native + Expo), các config plugins, bộ 27 test suites Jest (log 25/12), quy trình CI (.github/workflows/ci.yml) và cấu hình EAS Build (eas.json).
+
+
+SaveCue-LandingPage: Trang web giới thiệu sản phẩm được triển khai thông qua GitHub Pages.
+
+
+SaveCueAPI: Kho lưu trữ bản demo /bookmarks từ Assignment 2 (giữ nguyên làm tham chiếu lịch sử, không sử dụng trong phiên bản A3).
+
+
+Cùng với đó dự án thực hiện tuyến tính theo 6 mốc phát triển (Milestones):
+
+
+\begin{itemize}
+
+\item M0 - Project Planning \& Setup: Khảo sát 47 phản hồi, nghiên cứu thị trường, chốt phạm vi MVP và tài liệu Wiki A1.
+
+\item M1 - UX Foundation: Thiết kế Figma, xây dựng prototype, usability test (3 người) và đúc kết cải tiến C1.
+
+\item M2 - Core Saving: Cài đặt expo-sqlite, expo-share-intent, urlParser, sourceDetector, web service POST /metadata.
+
+\item M3 - Content Organization: Hoàn thiện 7 màn hình giao diện, cầu nối coreBindings, quản lý thẻ, tìm kiếm bỏ dấu tiếng Việt, lưu tệp cục bộ (SQLite v2).
+
+\item M4 - Reminder \& Revisit: Tích hợp expo-notifications, quyền thông báo Android 13, USE\_EXACT\_ALARM, mở lại ứng dụng gốc và Firebase Analytics/Crashlytics.
+
+\item M5 - Testing \& Validation: Chạy CI hai repo, deploy backend Render + UptimeRobot, kiểm thử tự động \& thủ công trên Android 13, build APK tối ưu, user testing ($\geq$ 5 người) và thực hiện vòng cải tiến.
+
+\end{itemize}
+
+\section{Phân công trách nhiệm và đóng góp thực tế của thành viên}
+
+\begingroup\small\setstretch{1.08}\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\caption{Phân công công việc và đóng góp thực tế từng thành viên}
+\begin{tabular}{P{0.22\linewidth}P{0.16\linewidth}P{0.22\linewidth}P{0.30\linewidth}}
+\toprule
+\textbf{Tên} & \textbf{GitHub} & \textbf{Module} & \textbf{Đóng góp} \\
+\midrule
+Nguyễn Vũ Mai Anh — 2310133 & @maianh183 @anhnguyenvma173 & Android UI/UX, QA & SaveCue:  - \url{https://github.com/SaveCue-Team/SaveCue/tree/Android-UI} SaveCue-Android:  \url{https://github.com/SaveCue-Team/SaveCue-Android/commits?author=maianh183}\\
+Mai Anh Khoa - 2311601 & @chipkam & Backend service, CI BE service & SaveCue:  \url{https://github.com/SaveCue-Team/SaveCue/commits?author=chipkam}\\
+Trần Quốc Nam - 2312197 & @Nefen22 & Kiến trúc \& Tích hợp, CI Android app, Kiểm thử & SaveCue: \url{https://github.com/SaveCue-Team/SaveCue/commits?author=Nefen22} SaveCue-Android:  \url{https://github.com/SaveCue-Team/SaveCue-Android/commits?author=Nefen22}\\
+Nguyễn Phú Thịnh - 2313293 & @HacvaVang & Reminder \& Monitoring & SaveCue-Android: \url{https://github.com/SaveCue-Team/SaveCue-Android/commits?author=HacvaVang} \\ \bottomrule
+\end{tabular}\end{table}
+\begin{table}[H]\centering\small\setstretch{1.08}\rowcolors{2}{white}{gray!8}\ContinuedFloat\caption[]{Phân công công việc và đóng góp thực tế từng thành viên (tiếp)}
+\begin{tabular}{P{0.22\linewidth}P{0.16\linewidth}P{0.22\linewidth}P{0.30\linewidth}}
+\toprule
+\textbf{Tên} & \textbf{GitHub} & \textbf{Module} & \textbf{Đóng góp} \\
+\midrule
+Đặng Huyền Vũ - 2313950 & @danghuyenvu & Android Core & SaveCue-Android: \url{https://github.com/SaveCue-Team/SaveCue-Android/commits?author=danghuyenvu} \\ \bottomrule
+\end{tabular}\end{table}\endgroup
+
+
+\section{Thách thức và bài học}
+Tích hợp UI với lõi SQLite và Share Intent đòi hỏi đồng bộ mô hình dữ liệu qua coreBindings; lỗi ghi khi danh sách đang tải lại dẫn tới thao tác mở/xóa không phản hồi đã được tái hiện và sửa ở A3. Điều này cho thấy kiểm thử module riêng cần bổ sung kiểm thử chuỗi thao tác và vòng đời ứng dụng.
+
+Reminder phụ thuộc quyền, lịch hệ thống và trạng thái ứng dụng. Nhóm tách kết quả foreground, background và màn hình khóa, ghi thiết bị và giờ quan sát; không suy rộng sang force-stop hoặc mọi cấu hình pin. Các vấn đề alias và trạng thái thông báo được theo dõi riêng theo bản sửa.
+
+Metadata từ các nguồn bên ngoài có thể bị chặn hoặc yêu cầu đăng nhập. Local-first giữ nội dung người dùng đã lưu khi metadata lỗi; alias cung cấp cách nhận diện bổ sung. Về đo lường, thiếu tracking validation và định nghĩa tham số làm hạn chế phân tích lịch sử, nên việc thiết kế và kiểm event cần được thực hiện trước khi thu dữ liệu đánh giá.

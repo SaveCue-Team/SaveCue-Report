@@ -1,0 +1,90 @@
+\section{Phiên bản và phạm vi bằng chứng}
+Nhóm chọn \textbf{v1.0.2} làm bản nộp. Các log tự động đã có thuộc lần chạy ngày 25/12 trên app commit \texttt{871abeb} và API commit \texttt{dfb893a}; chúng chưa đại diện cho kiểm thử toàn bộ source v1.0.2. Kết quả user test thuộc v1.0.0, EAS build \texttt{cd356b36}, commit \texttt{459cd55}. Bản sửa A1--A9, B1--B5 được phát hành ở v1.0.1, EAS build \texttt{d7df34b3}.
+
+APK trên máy Thịnh được xác định thuộc \textbf{v1.0.1 hoặc mới hơn}: DebugView ghi \texttt{save\_failed} với \texttt{reason=invalid\_url}, hành vi bổ sung từ bản sửa A7. APK v1.0.1 đã được kiểm tra cũng có \texttt{versionName=1.0.0}, \texttt{versionCode=1}; hai giá trị này không phân biệt được bản phát hành. Kết luận theo hành vi xác định mốc phiên bản tối thiểu, chưa định danh một commit cụ thể.
+
+\section{Kiểm thử reminder trên thiết bị thật}
+\subsection{Xiaomi Android 15: foreground, background và màn hình khóa}
+Thiết bị: Xiaomi 2211133C, Android 15, API 35, thiết bị vật lý. Các kết quả ngày 25/12 được đối chiếu theo phút. Kết quả không chứng minh độ chính xác theo giây hoặc hành vi khi Android force-stop ứng dụng.
+
+\begin{table}[htbp]\centering\small
+\caption{Retest I-04 trên Xiaomi Android 15}
+\begin{tabularx}{\linewidth}{l X c c l}\toprule
+Case & Trạng thái / nguồn & Hẹn & Quan sát & Kết quả\\\midrule
+I04-TC01 & Foreground / YouTube & 15:18 & 15:18 & PASS\\
+I04-TC02 & Background / Facebook & 15:19 & 15:19 & PASS\\
+I04-TC03 & Màn hình khóa / Web & 15:20 & 15:20 & PASS\\\bottomrule
+\end{tabularx}\end{table}
+
+TC01 xác nhận thông báo trong app, không xác nhận banner native khi app mở. TC02 và TC03 quan sát thông báo hệ thống. Tiêu đề phân biệt được bookmark và nội dung tiếng Việt đã được ghi nhận; tag, fallback đầy đủ và điều hướng từ từng thông báo chưa có minh chứng độc lập đầy đủ.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.29\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I04-01-reminder-scheduled.png}\hfill
+\includegraphics[width=.29\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I04-02-foreground.png}\hfill
+\includegraphics[width=.29\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I04-03-background.png}
+\caption{Minh chứng Xiaomi: lịch nhắc, thông báo trong app và thông báo nền. Ảnh được chuyển định dạng từ bộ bằng chứng, không dùng để minh chứng cho Samsung.}
+\end{figure}
+
+\subsection{Samsung Android 13: kết quả do người kiểm thử xác nhận}
+Máy Samsung Android 13 (API 33) đã được dùng kiểm thực tế; model cụ thể chưa được ghi trong hồ sơ. Các kết quả sau do người kiểm thử xác nhận, không phải kết quả suy từ kiểm tĩnh APK.
+
+\begin{table}[htbp]\centering\small
+\caption{Kết quả Samsung Android 13 ngày 25/12}
+\begin{tabularx}{\linewidth}{P{.29\linewidth} X}\toprule
+Hạng mục & Quan sát và kết luận\\\midrule
+Cài đè & Nâng từ v1.0.0 lên v1.0.1 giữ nguyên dữ liệu: PASS.\\
+A1 & Nút nổi và thẻ cuối danh sách: PASS.\\
+A3, A4 & Phản hồi khi mở/xóa và mục Nhắc riêng: PASS theo xác nhận người test.\\
+A7 & Tracking lỗi URL không hợp lệ: PASS.\\
+B1--B5 & Bộ lọc, quản lý thẻ và các thay đổi UI/metadata/ảnh: PASS theo phạm vi backlog.\\
+Thời điểm nhắc & Đến đúng phút 15:24: PASS theo phút.\\
+Alias thông báo & Không hiển thị alias trong lượt test: chưa đạt.\\\bottomrule
+\end{tabularx}\end{table}
+
+A2 (giữ trạng thái đã đọc), A5 (gỡ thông báo đã hiện khi xóa), A8 và A9 chưa được xác nhận đạt riêng trên Samsung trong phiên này. Không đánh dấu toàn bộ I-07 PASS chỉ từ kết quả A3/A4.
+
+\subsection{I-05 và bản sửa N1 trong v1.0.2}
+Lỗi đổi alias/tag sau khi đặt nhắc nhưng thông báo vẫn dùng tên cũ \textbf{đã sửa trong v1.0.2}, thuộc N1 trong PR \texttt{fix/backlog-n1-n5}. Bản sửa cập nhật lịch thông báo khi chỉnh bookmark có lịch nhắc. Đây là trạng thái đã có bản sửa; báo cáo chưa có bằng chứng retest N1 trên APK v1.0.2.
+
+\placeholder{Retest N1 trên APK nộp: đặt nhắc với alias A, đổi sang B trước giờ nhắc, chờ thông báo, so nội dung B và tag; xác minh mở đúng bookmark, không tạo nhắc trùng. Lưu thiết bị, giờ hẹn, giờ quan sát và ảnh kết quả.}
+
+\section{Kiểm thử monitoring và lỗi lưu I-10}
+\subsection{Phương pháp}
+Nhóm sử dụng Firebase DebugView kết hợp giao diện thực tế để đối chiếu thao tác, thời điểm, tên event và tham số. DebugView là bằng chứng kiểm thử tích hợp; số event từ lượt retest không được cộng thủ công vào báo cáo Analytics lịch sử.
+
+\begin{table}[htbp]\centering\small
+\caption{Kết quả kiểm thử các giai đoạn monitoring}
+\begin{tabularx}{\linewidth}{P{.29\linewidth} X}\toprule
+Giai đoạn & Kết quả và phạm vi\\\midrule
+MON-A, MON-B & Môi trường và luồng bookmark: PASS ở cấp giai đoạn.\\
+MON-C & Search và đổi trạng thái: quan sát event; chưa xác nhận toàn bộ tham số từng case.\\
+MON-D & Reminder: quan sát event và thông báo Android.\\
+MON-E & FAIL ban đầu ở validation; A7 đã sửa, retest xác minh tracking chính và hồi quy.\\
+MON-F & Crashlytics đã tích hợp; chưa xác minh đầu cuối bằng lỗi fatal/non-fatal có kiểm soát.\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Trước sửa, thay đổi và kiểm lại}
+Trước sửa, form Thêm kiểm tra URL trong \texttt{analyzeUrl} rồi kết thúc trước nhánh lưu có tracking; UI từ chối đầu vào nhưng không ghi \texttt{save\_failed}. A7 trong SaveCue-Android PR \#14 bổ sung gọi tracking tại nhánh validation lỗi, không gửi URL thô.
+
+\begin{table}[htbp]\centering\small
+\caption{Retest I-10 ngày 25/12/2026}
+\begin{tabularx}{\linewidth}{P{.24\linewidth} P{.25\linewidth} X}\toprule
+Thao tác & Mong đợi & Thực tế / kết quả\\\midrule
+Nhập URL sai, nhấn Lưu & UI từ chối, có event lỗi & 15:33:46 và 15:33:52 ghi \texttt{save\_failed}, quan sát \texttt{reason=invalid\_url}: PASS chức năng chính.\\
+Lưu \url{https://example.com} & Luồng hợp lệ vẫn ghi thành công & 15:37:02 ghi \texttt{save\_success}, \texttt{entry=manual}: PASS hồi quy tracking.\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.31\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I10-01-validation-after.png}\hfill
+\includegraphics[width=.31\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I10-02-save-failed-reason.png}\hfill
+\includegraphics[width=.31\linewidth,height=.32\textheight,keepaspectratio]{figures/evidence/I10-03-save-success-regression.png}
+\caption{I-10: UI validation, event lỗi với reason và event lưu hợp lệ sau sửa.}
+\end{figure}
+
+Người kiểm thử xác nhận đã làm các bước bổ sung; tuy nhiên chưa có ảnh riêng \texttt{save\_failed.entry} theo manual/share, đối chiếu số lần nhấn với số event hoặc toàn bộ tham số. Kết luận PASS áp dụng cho tracking validation chính và hồi quy đã quan sát, chưa áp dụng cho mọi tiêu chí phụ.
+
+\section{Kiểm tra bản phát hành cuối v1.0.2}
+\placeholder{Điền release tag, source commit, build ID, SHA-256, dung lượng và URL tải trực tiếp của APK v1.0.2. Không lấy các định danh của v1.0.1 điền thay.}
+Trước khi nộp cần tải APK từ liên kết công khai, cài trên Android 13, kiểm lại cài đè giữ dữ liệu, lưu--tìm--mở--đổi trạng thái--đặt nhắc và N1. Chạy bộ test tự động trên commit tương ứng v1.0.2 và bổ sung log. Nếu chưa hoàn tất, ghi rõ trạng thái chưa kiểm; không tự nâng các kết quả v1.0.1 thành PASS v1.0.2.
+
+Nguồn: \evidence{test-report.md}{báo cáo kiểm thử}, \evidence{test-evidence/2026-12-25-android-jest.txt}{log app}, \evidence{test-evidence/2026-12-25-api-vitest.txt}{log API}, \evidence{improvements.md}{hồ sơ cải tiến}.
