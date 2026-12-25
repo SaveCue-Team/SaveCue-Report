@@ -18,6 +18,7 @@
 |---|---|---|
 | Claude Code (Claude Opus) | QA và đánh giá | Code backend, CI/build, sửa lỗi Android, tài liệu đánh giá, phân tích số liệu |
 | ChatGPT | Nhắc nhở và monitoring | Thiết kế MVP, sinh code TypeScript/Jest, hướng dẫn Firebase, Expo/EAS, phân tích số liệu và soạn báo cáo |
+| ChatGPT | Android UI | phân tích Figma, xây dựng giao diện Android, phát triển component, xử lý dữ liệu, tạo Mock Data, hỗ trợ sửa lỗi |
 
 ## 3. Phần việc dùng AI
 
